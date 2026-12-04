@@ -1,0 +1,303 @@
+{
+  "scope": "Aggregated agent-root model routes, tool counts and reported token usage. Inferred local spans remain separate from resolved local calls. Hosted list-price subtotals cover attributable usage. Unpriced calls, local compute and total task costs are separate.",
+  "hosted_control_hybrid_mai_prompt_window_overlap_seconds": 523.46,
+  "token_list_price_source": "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing",
+  "cases": [
+    {
+      "case": "Hosted MAI via Auto",
+      "agent_roots": 1,
+      "model_calls": 107,
+      "inference_errors": 0,
+      "tool_calls": 152,
+      "tool_errors": 6,
+      "resolved_local_reader_calls": 0,
+      "resolved_local_editor_calls": 0,
+      "routes": {
+        "resolved_hosted": 107,
+        "resolved_local": 0,
+        "inferred_local": 0,
+        "unresolved": 0
+      },
+      "active_agent_seconds": 992.07,
+      "post_root_quiescence_seconds": 0,
+      "reported_usage": {
+        "input_tokens": {
+          "tokens": 11476443,
+          "reporting_calls": 107
+        },
+        "output_tokens": {
+          "tokens": 28150,
+          "reporting_calls": 107
+        },
+        "cache_read_tokens": {
+          "tokens": 10401280,
+          "reporting_calls": 101
+        },
+        "cache_write_tokens": {
+          "tokens": 0,
+          "reporting_calls": 0
+        },
+        "reasoning_tokens": {
+          "tokens": 7619,
+          "reporting_calls": 103
+        }
+      },
+      "model_call_latency_by_route": {
+        "CLOUD": {
+          "duration_samples": 107,
+          "completed_time_to_first_chunk_samples": 107,
+          "median_whole_call_seconds": 7.222,
+          "p95_whole_call_seconds": 14.672,
+          "median_completed_time_to_first_chunk_seconds": 6.2602883
+        }
+      },
+      "hosted_inference_list_price_usd": {
+        "priced_calls": 107,
+        "unpriced_or_missing_usage_calls": 0,
+        "low": 0.09010158,
+        "high": 0.11280205
+      }
+    },
+    {
+      "case": "Local MAI",
+      "agent_roots": 1,
+      "model_calls": 98,
+      "inference_errors": 0,
+      "tool_calls": 96,
+      "tool_errors": 5,
+      "resolved_local_reader_calls": 0,
+      "resolved_local_editor_calls": 0,
+      "routes": {
+        "resolved_hosted": 0,
+        "resolved_local": 97,
+        "inferred_local": 1,
+        "unresolved": 0
+      },
+      "active_agent_seconds": 918.815,
+      "post_root_quiescence_seconds": 0,
+      "reported_usage": {
+        "input_tokens": {
+          "tokens": 6569311,
+          "reporting_calls": 98
+        },
+        "output_tokens": {
+          "tokens": 19496,
+          "reporting_calls": 98
+        },
+        "cache_read_tokens": {
+          "tokens": 6283662,
+          "reporting_calls": 95
+        },
+        "cache_write_tokens": {
+          "tokens": 0,
+          "reporting_calls": 0
+        },
+        "reasoning_tokens": {
+          "tokens": 0,
+          "reporting_calls": 0
+        }
+      },
+      "model_call_latency_by_route": {
+        "LOCAL": {
+          "duration_samples": 98,
+          "completed_time_to_first_chunk_samples": 97,
+          "median_whole_call_seconds": 5.42,
+          "p95_whole_call_seconds": 31.335,
+          "median_completed_time_to_first_chunk_seconds": 1.8020222
+        }
+      },
+      "hosted_inference_list_price_usd": {
+        "priced_calls": 0,
+        "unpriced_or_missing_usage_calls": 0,
+        "low": null,
+        "high": null
+      }
+    },
+    {
+      "case": "Local Flint including assisted recovery",
+      "agent_roots": 3,
+      "model_calls": 251,
+      "inference_errors": 1,
+      "tool_calls": 261,
+      "tool_errors": 70,
+      "resolved_local_reader_calls": 0,
+      "resolved_local_editor_calls": 0,
+      "routes": {
+        "resolved_hosted": 0,
+        "resolved_local": 250,
+        "inferred_local": 0,
+        "unresolved": 1
+      },
+      "active_agent_seconds": 1146.712,
+      "post_root_quiescence_seconds": 0,
+      "reported_usage": {
+        "input_tokens": {
+          "tokens": 10938355,
+          "reporting_calls": 250
+        },
+        "output_tokens": {
+          "tokens": 41914,
+          "reporting_calls": 250
+        },
+        "cache_read_tokens": {
+          "tokens": 10847283,
+          "reporting_calls": 248
+        },
+        "cache_write_tokens": {
+          "tokens": 0,
+          "reporting_calls": 0
+        },
+        "reasoning_tokens": {
+          "tokens": 0,
+          "reporting_calls": 0
+        }
+      },
+      "model_call_latency_by_route": {
+        "LOCAL": {
+          "duration_samples": 250,
+          "completed_time_to_first_chunk_samples": 250,
+          "median_whole_call_seconds": 1.2545,
+          "p95_whole_call_seconds": 5.948,
+          "median_completed_time_to_first_chunk_seconds": 0.3877564
+        },
+        "UNKNOWN": {
+          "duration_samples": 1,
+          "completed_time_to_first_chunk_samples": 0,
+          "median_whole_call_seconds": 63.555,
+          "p95_whole_call_seconds": 63.555,
+          "median_completed_time_to_first_chunk_seconds": null
+        }
+      },
+      "hosted_inference_list_price_usd": {
+        "priced_calls": 0,
+        "unpriced_or_missing_usage_calls": 1,
+        "low": null,
+        "high": null
+      }
+    },
+    {
+      "case": "Hosted coordinator + local MAI",
+      "agent_roots": 1,
+      "model_calls": 82,
+      "inference_errors": 0,
+      "tool_calls": 137,
+      "tool_errors": 4,
+      "resolved_local_reader_calls": 20,
+      "resolved_local_editor_calls": 0,
+      "routes": {
+        "resolved_hosted": 62,
+        "resolved_local": 20,
+        "inferred_local": 0,
+        "unresolved": 0
+      },
+      "active_agent_seconds": 675.267,
+      "post_root_quiescence_seconds": 0,
+      "reported_usage": {
+        "input_tokens": {
+          "tokens": 6409707,
+          "reporting_calls": 82
+        },
+        "output_tokens": {
+          "tokens": 22650,
+          "reporting_calls": 82
+        },
+        "cache_read_tokens": {
+          "tokens": 5493065,
+          "reporting_calls": 76
+        },
+        "cache_write_tokens": {
+          "tokens": 0,
+          "reporting_calls": 0
+        },
+        "reasoning_tokens": {
+          "tokens": 4580,
+          "reporting_calls": 59
+        }
+      },
+      "model_call_latency_by_route": {
+        "CLOUD": {
+          "duration_samples": 62,
+          "completed_time_to_first_chunk_samples": 62,
+          "median_whole_call_seconds": 7.147,
+          "p95_whole_call_seconds": 13.009,
+          "median_completed_time_to_first_chunk_seconds": 5.408772000000001
+        },
+        "LOCAL": {
+          "duration_samples": 20,
+          "completed_time_to_first_chunk_samples": 20,
+          "median_whole_call_seconds": 4.614,
+          "p95_whole_call_seconds": 13.127,
+          "median_completed_time_to_first_chunk_seconds": 2.05165745
+        }
+      },
+      "hosted_inference_list_price_usd": {
+        "priced_calls": 62,
+        "unpriced_or_missing_usage_calls": 0,
+        "low": 0.06143231,
+        "high": 0.07484208
+      }
+    },
+    {
+      "case": "Hosted coordinator + local Flint",
+      "agent_roots": 1,
+      "model_calls": 149,
+      "inference_errors": 0,
+      "tool_calls": 247,
+      "tool_errors": 9,
+      "resolved_local_reader_calls": 11,
+      "resolved_local_editor_calls": 58,
+      "routes": {
+        "resolved_hosted": 80,
+        "resolved_local": 69,
+        "inferred_local": 0,
+        "unresolved": 0
+      },
+      "active_agent_seconds": 952.146,
+      "post_root_quiescence_seconds": 0,
+      "reported_usage": {
+        "input_tokens": {
+          "tokens": 10114747,
+          "reporting_calls": 149
+        },
+        "output_tokens": {
+          "tokens": 41157,
+          "reporting_calls": 149
+        },
+        "cache_read_tokens": {
+          "tokens": 9674616,
+          "reporting_calls": 143
+        },
+        "cache_write_tokens": {
+          "tokens": 0,
+          "reporting_calls": 0
+        },
+        "reasoning_tokens": {
+          "tokens": 5693,
+          "reporting_calls": 76
+        }
+      },
+      "model_call_latency_by_route": {
+        "CLOUD": {
+          "duration_samples": 80,
+          "completed_time_to_first_chunk_samples": 80,
+          "median_whole_call_seconds": 5.5435,
+          "p95_whole_call_seconds": 11.126,
+          "median_completed_time_to_first_chunk_seconds": 4.37904725
+        },
+        "LOCAL": {
+          "duration_samples": 69,
+          "completed_time_to_first_chunk_samples": 69,
+          "median_whole_call_seconds": 2.275,
+          "p95_whole_call_seconds": 20.318,
+          "median_completed_time_to_first_chunk_seconds": 0.5483101
+        }
+      },
+      "hosted_inference_list_price_usd": {
+        "priced_calls": 80,
+        "unpriced_or_missing_usage_calls": 0,
+        "low": 0.05578368,
+        "high": 0.06705541
+      }
+    }
+  ]
+}
