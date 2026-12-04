@@ -12,33 +12,34 @@
   <meta property="og:description" content="Kirill Kogan’s interests include Linux, identity, developer tools, and local AI.">
   <meta property="og:url" content="https://bash-bandicoot.github.io/about.html">
   <title>About — Kirill Kogan</title>
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=65e364b9c868">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","name":"About Kirill Kogan","url":"https://bash-bandicoot.github.io/about.html","mainEntity":{"@type":"Person","name":"Kirill Kogan"},"inLanguage":"en"}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="page">
-    <header class="site-header">
-      <a class="site-name" href="index.html">Kirill Kogan</a>
-      <nav aria-label="Main navigation">
+  <div class="page site-layout">
+    <aside class="sidebar" aria-label="About Kirill Kogan">
+      <a class="avatar-link" href="https://github.com/bash-bandicoot" rel="me"><img class="avatar" src="assets/avatar.jpg" width="128" height="128" alt="GitHub avatar for Kirill Kogan" decoding="async"></a>
+      <section id="about" class="sidebar-about" aria-labelledby="author-name" tabindex="-1">
+        <p class="author-name" id="author-name">Kirill Kogan</p>
+        <a class="author-handle" href="https://github.com/bash-bandicoot" rel="me">bash-bandicoot</a>
+        <p class="bio">Linux, identity, developer tools, and local AI. I care about clear explanations and behavior I can verify.</p>
+      </section>
+      <nav class="sidebar-nav" aria-label="Main navigation">
         <a href="index.html">Home</a>
-        <a href="about.html" aria-current="page">About</a>
+        <a href="index.html#about">About</a>
         <a href="https://github.com/bash-bandicoot" rel="me">GitHub</a>
       </nav>
-    </header>
-    <main id="main">
-      <h1>About</h1>
-      <p>I’m Kirill Kogan. This is my personal blog about Linux, identity, developer tools, and local AI.</p>
-      <h2>What I’m interested in</h2>
-      <ul class="interest-list">
-        <li><strong>Linux and identity.</strong> Configuration, integration boundaries, and behavior that can be checked.</li>
-        <li><strong>Developer tools.</strong> Practical workflows and clear feedback.</li>
-        <li><strong>Local AI.</strong> How local and hosted tools fit into everyday development.</li>
-      </ul>
-      <h2>Projects and links</h2>
-      <p>A project I work with is <a href="https://github.com/himmelblau-idm/himmelblau">Himmelblau</a>, a Linux identity project. You can find my profile and repositories on <a href="https://github.com/bash-bandicoot" rel="me">GitHub</a>.</p>
+      <section class="sidebar-project" aria-labelledby="project-heading">
+        <h2 id="project-heading">Project</h2>
+        <a href="https://github.com/himmelblau-idm/himmelblau">Himmelblau</a>
+        <p>A Linux identity project I work with.</p>
+      </section>
+    </aside>
+    <main id="main" class="main-column">
+      <h1 class="writing-title">Writing</h1>
+      <p><a href="index.html">View the blog posts</a></p>
     </main>
-    <footer class="site-footer"><span>Kirill Kogan</span><a href="index.html">Back to home</a></footer>
   </div>
 </body>
 </html>

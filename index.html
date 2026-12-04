@@ -12,55 +12,42 @@
   <meta property="og:description" content="A personal blog about Linux, identity, developer tools, and local AI.">
   <meta property="og:url" content="https://bash-bandicoot.github.io/">
   <title>Kirill Kogan</title>
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/site.css?v=65e364b9c868">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Kirill Kogan","url":"https://bash-bandicoot.github.io/","author":{"@type":"Person","name":"Kirill Kogan"},"inLanguage":"en"}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="page">
-    <header class="site-header">
-      <a class="site-name" href="index.html">Kirill Kogan</a>
-      <nav aria-label="Main navigation">
+  <div class="page site-layout">
+    <aside class="sidebar" aria-label="About Kirill Kogan">
+      <a class="avatar-link" href="https://github.com/bash-bandicoot" rel="me"><img class="avatar" src="assets/avatar.jpg" width="128" height="128" alt="GitHub avatar for Kirill Kogan" decoding="async"></a>
+      <section id="about" class="sidebar-about" aria-labelledby="author-name" tabindex="-1">
+        <p class="author-name" id="author-name">Kirill Kogan</p>
+        <a class="author-handle" href="https://github.com/bash-bandicoot" rel="me">bash-bandicoot</a>
+        <p class="bio">Linux, identity, developer tools, and local AI. I care about clear explanations and behavior I can verify.</p>
+      </section>
+      <nav class="sidebar-nav" aria-label="Main navigation">
         <a href="index.html" aria-current="page">Home</a>
-        <a href="about.html">About</a>
+        <a href="index.html#about">About</a>
         <a href="https://github.com/bash-bandicoot" rel="me">GitHub</a>
       </nav>
-    </header>
-    <main id="main">
-      <section class="profile-panel" aria-labelledby="profile-name">
-        <a class="avatar-link" href="https://github.com/bash-bandicoot" rel="me"><img class="avatar" src="assets/avatar.jpg" width="96" height="96" alt="GitHub avatar for Kirill Kogan" decoding="async"></a>
-        <div>
-          <h1 id="profile-name">Kirill Kogan</h1>
-          <p class="intro">Linux, identity, developer tools, and local AI.</p>
-          <p class="profile-note">I care about practical tools, clear explanations, and behavior I can verify.</p>
-        </div>
+      <section class="sidebar-project" aria-labelledby="project-heading">
+        <h2 id="project-heading">Project</h2>
+        <a href="https://github.com/himmelblau-idm/himmelblau">Himmelblau</a>
+        <p>A Linux identity project I work with.</p>
       </section>
-
-      <section class="content-section" aria-labelledby="writing-title">
-        <h2 class="section-title" id="writing-title">Writing</h2>
-        <ul class="post-list">
-          <li>
-            <article>
-              <header class="entry-heading">
-                <h3><a class="post-title" href="local-hosted-hybrid.html">Local, hosted, and hybrid coding agents</a></h3>
-                <span class="status">Work in progress</span>
-              </header>
-              <p class="entry-summary">A work-in-progress comparison of local, hosted, and hybrid coding-agent workflows.</p>
-              <ul class="topics" aria-label="Topics"><li>Local AI</li><li>Developer tools</li></ul>
-            </article>
-          </li>
-        </ul>
-      </section>
-
-      <section class="content-section" aria-labelledby="projects-title">
-        <h2 class="section-title" id="projects-title">Projects &amp; code</h2>
-        <dl class="project-list">
-          <div><dt><a href="https://github.com/himmelblau-idm/himmelblau">Himmelblau</a></dt><dd>A Linux identity project I work with. Explore the upstream source and documentation.</dd></div>
-          <div><dt><a href="https://github.com/bash-bandicoot" rel="me">GitHub</a></dt><dd>My profile and public repositories.</dd></div>
-        </dl>
-      </section>
+    </aside>
+    <main id="main" class="main-column">
+      <h1 class="writing-title">Writing</h1>
+      <ul class="post-list">
+        <li>
+          <article>
+            <h2 class="post-heading"><a href="local-hosted-hybrid.html">Local, hosted, and hybrid coding agents</a></h2>
+            <p class="post-meta"><time datetime="2026-12-03">December 3, 2026</time><span aria-hidden="true"> · </span><span>Work in progress</span></p>
+            <p class="post-subject">Local execution, hosted coordination, and how to compare the resulting work.</p>
+          </article>
+        </li>
+      </ul>
     </main>
-    <footer class="site-footer"><span>Kirill Kogan</span><a href="about.html">About this blog</a></footer>
   </div>
 </body>
 </html>
