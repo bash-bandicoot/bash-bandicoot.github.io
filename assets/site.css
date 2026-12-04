@@ -41,8 +41,24 @@ a:focus-visible, .theme-toggle:focus-visible { outline: 2px solid var(--link); o
 .sidebar-nav { display: flex; flex-direction: column; align-items: flex-start; gap: .4rem; }
 .sidebar-nav a { text-decoration: none; }
 .sidebar-nav a:hover, .sidebar-nav a[aria-current="page"] { text-decoration: underline; }
-.theme-toggle { margin-top: 1rem; padding: .4rem .65rem; min-height: 2.5rem; border: 1px solid var(--border); border-radius: .25rem; color: var(--text); background: var(--surface); font: inherit; cursor: pointer; }
+.theme-toggle {
+  position: absolute;
+  top: max(.55rem, env(safe-area-inset-top));
+  right: max(.75rem, env(safe-area-inset-right));
+  width: 2.375rem;
+  height: 2.375rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text);
+  background: var(--surface);
+  cursor: pointer;
+}
+.theme-toggle:not([hidden]) { display: grid; place-items: center; }
 .theme-toggle:hover { border-color: var(--link); }
+.theme-icon { font: 1.25rem/1 "Segoe UI Symbol", "Apple Symbols", "DejaVu Sans", sans-serif; }
+.theme-icon::before { content: "\263C"; }
+:root[data-theme="light"] .theme-icon::before { content: "\263E"; }
 .sidebar-project { margin-top: 1.75rem; }
 .sidebar-project h2 { margin: 0 0 .55rem; color: var(--muted); font-size: .875rem; font-weight: 600; letter-spacing: 0; line-height: 1.5; }
 .sidebar-project p { margin: .4rem 0 0; color: var(--muted); font-size: .875rem; line-height: 1.65; }
@@ -84,7 +100,7 @@ p { margin: 0 0 1rem; }
   }
   .page { max-width: none; padding: 0; }
   .site-layout { display: block; }
-  .sidebar, .skip-link, .site-header nav { display: none; }
+  .sidebar, .skip-link, .site-header nav, .theme-toggle:not([hidden]) { display: none; }
   .main-column { min-height: 0; border: 0; padding: 0; }
   a { color: #000; }
   h1 { font-size: 22pt; }

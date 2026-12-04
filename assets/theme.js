@@ -13,9 +13,11 @@
     if (!button) return;
 
     function updateLabel() {
-      button.textContent = page.dataset.theme === 'light'
+      const action = page.dataset.theme === 'light'
         ? 'Switch to dark mode'
         : 'Switch to light mode';
+      button.setAttribute('aria-label', action);
+      button.title = action;
     }
 
     button.addEventListener('click', () => {
