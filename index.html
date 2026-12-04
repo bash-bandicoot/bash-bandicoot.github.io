@@ -27,15 +27,40 @@
       </nav>
     </header>
     <main id="main">
-      <h1>Kirill Kogan</h1>
-      <p class="intro">Linux, identity, developer tools, and local AI.</p>
-      <ul class="post-list" aria-label="Writing">
-        <li>
-          <a class="post-title" href="local-hosted-hybrid.html">Local, hosted, and hybrid coding agents</a>
-          <p class="post-meta">Work in progress</p>
-        </li>
-      </ul>
+      <section class="profile-panel" aria-labelledby="profile-name">
+        <a class="avatar-link" href="https://github.com/bash-bandicoot" rel="me"><img class="avatar" src="assets/avatar.jpg" width="96" height="96" alt="GitHub avatar for Kirill Kogan" decoding="async"></a>
+        <div>
+          <h1 id="profile-name">Kirill Kogan</h1>
+          <p class="intro">Linux, identity, developer tools, and local AI.</p>
+          <p class="profile-note">I care about practical tools, clear explanations, and behavior I can verify.</p>
+        </div>
+      </section>
+
+      <section class="content-section" aria-labelledby="writing-title">
+        <h2 class="section-title" id="writing-title">Writing</h2>
+        <ul class="post-list">
+          <li>
+            <article>
+              <header class="entry-heading">
+                <h3><a class="post-title" href="local-hosted-hybrid.html">Local, hosted, and hybrid coding agents</a></h3>
+                <span class="status">Work in progress</span>
+              </header>
+              <p class="entry-summary">A work-in-progress comparison of local, hosted, and hybrid coding-agent workflows.</p>
+              <ul class="topics" aria-label="Topics"><li>Local AI</li><li>Developer tools</li></ul>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <section class="content-section" aria-labelledby="projects-title">
+        <h2 class="section-title" id="projects-title">Projects &amp; code</h2>
+        <dl class="project-list">
+          <div><dt><a href="https://github.com/himmelblau-idm/himmelblau">Himmelblau</a></dt><dd>A Linux identity project I work with. Explore the upstream source and documentation.</dd></div>
+          <div><dt><a href="https://github.com/bash-bandicoot" rel="me">GitHub</a></dt><dd>My profile and public repositories.</dd></div>
+        </dl>
+      </section>
     </main>
+    <footer class="site-footer"><span>Kirill Kogan</span><a href="about.html">About this blog</a></footer>
   </div>
 </body>
 </html>
