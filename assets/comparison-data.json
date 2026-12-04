@@ -1,0 +1,281 @@
+{
+  "schema_version": 1,
+  "scope": "One task: initial generation followed by adaptive, human-assisted repair and bounded validation. Not a controlled universal model ranking.",
+  "cases": [
+    {
+      "key": "fusion",
+      "label": "Fusion Standard (App)",
+      "outcome": "Passed executed bounded acceptance",
+      "generation_seconds": 509.942,
+      "repair_seconds": 1011.413,
+      "cumulative_seconds": 1521.355,
+      "repair_prompt_to_quiescent_seconds": 1137.016517,
+      "repair_post_root_quiescence_seconds": 18.128,
+      "repair_routes": {
+        "total": 90,
+        "resolved_hosted": 89,
+        "resolved_local": 0,
+        "inferred_local": 0,
+        "unknown": 1
+      },
+      "repair_models": [
+        {
+          "name": "GPT-6 Luna",
+          "calls": 89
+        }
+      ],
+      "repair_tools": 176,
+      "repair_tool_errors": 3,
+      "repair_inference_errors": 0,
+      "hosted_local_overlap_seconds": 0,
+      "validation": {
+        "rust_tests": 82,
+        "rust_failed": 0,
+        "installer_cases": 33,
+        "installer_failed": 0,
+        "nix_modes": 2,
+        "compiled_cli_actions": 2
+      },
+      "code": {
+        "initial": {
+          "files": 12,
+          "added": 252,
+          "removed": 22,
+          "hand_added": 152,
+          "hand_removed": 22,
+          "rust_added": null,
+          "rust_removed": null
+        },
+        "final": {
+          "files": 13,
+          "added": 520,
+          "removed": 25,
+          "hand_added": 425,
+          "hand_removed": 24,
+          "rust_added": 271,
+          "rust_removed": 4
+        },
+        "repair_delta": {
+          "files": 12,
+          "added": 337,
+          "removed": 72,
+          "hand_added": 294,
+          "hand_removed": 23,
+          "rust_added": 179,
+          "rust_removed": 9
+        }
+      },
+      "repair_price_scenario": {
+        "low_usd": 0.16458421500000003,
+        "high_usd": 0.16458448500000003,
+        "unpriced_calls": 1,
+        "measured_invoice": false,
+        "scope": "Priced resolved hosted repair spans only; unresolved calls and independent review are excluded."
+      }
+    },
+    {
+      "key": "mai",
+      "label": "Local MAI",
+      "outcome": "Passed executed bounded acceptance",
+      "generation_seconds": 1080.581,
+      "repair_seconds": 6456.002,
+      "cumulative_seconds": 7536.583,
+      "repair_prompt_to_quiescent_seconds": 10151.787313,
+      "repair_post_root_quiescence_seconds": 0,
+      "repair_routes": {
+        "total": 486,
+        "resolved_hosted": 0,
+        "resolved_local": 471,
+        "inferred_local": 6,
+        "unknown": 9
+      },
+      "repair_models": [
+        {
+          "name": "MAI Code 1.1 Flash (resolved on-device artifact)",
+          "calls": 471
+        }
+      ],
+      "repair_tools": 496,
+      "repair_tool_errors": 24,
+      "repair_inference_errors": 1,
+      "hosted_local_overlap_seconds": 0,
+      "validation": {
+        "rust_tests": 79,
+        "rust_failed": 0,
+        "installer_cases": 33,
+        "installer_failed": 0,
+        "nix_modes": 2,
+        "compiled_cli_actions": 6
+      },
+      "code": {
+        "initial": {
+          "files": 6,
+          "added": 126,
+          "removed": 3,
+          "hand_added": 83,
+          "hand_removed": 3,
+          "rust_added": null,
+          "rust_removed": null
+        },
+        "final": {
+          "files": 14,
+          "added": 427,
+          "removed": 51,
+          "hand_added": 373,
+          "hand_removed": 50,
+          "rust_added": 162,
+          "rust_removed": 19
+        },
+        "repair_delta": {
+          "files": 13,
+          "added": 334,
+          "removed": 81,
+          "hand_added": 315,
+          "hand_removed": 72,
+          "rust_added": 128,
+          "rust_removed": 29
+        }
+      },
+      "repair_price_scenario": {
+        "low_usd": 0,
+        "high_usd": 0,
+        "unpriced_calls": 9,
+        "measured_invoice": false,
+        "scope": "Priced resolved hosted repair spans only; unresolved calls and independent review are excluded."
+      }
+    },
+    {
+      "key": "hybrid",
+      "label": "Hosted parent + local workers",
+      "outcome": "Passed executed bounded acceptance",
+      "generation_seconds": 1675.6029999256134,
+      "repair_seconds": 1238.39,
+      "cumulative_seconds": 2913.993,
+      "repair_prompt_to_quiescent_seconds": 1243.196,
+      "repair_post_root_quiescence_seconds": 0,
+      "repair_routes": {
+        "total": 109,
+        "resolved_hosted": 82,
+        "resolved_local": 26,
+        "inferred_local": 0,
+        "unknown": 1
+      },
+      "repair_models": [
+        {
+          "name": "GPT-6 Luna",
+          "calls": 82
+        },
+        {
+          "name": "MAI Code 1.1 Flash (resolved on-device artifact)",
+          "calls": 26
+        }
+      ],
+      "repair_tools": 181,
+      "repair_tool_errors": 4,
+      "repair_inference_errors": 0,
+      "hosted_local_overlap_seconds": 0,
+      "validation": {
+        "rust_tests": 88,
+        "rust_failed": 0,
+        "installer_cases": 33,
+        "installer_failed": 0,
+        "nix_modes": 2,
+        "compiled_cli_actions": 7
+      },
+      "code": {
+        "initial": {
+          "files": 10,
+          "added": 577,
+          "removed": 71,
+          "hand_added": 433,
+          "hand_removed": 8,
+          "rust_added": null,
+          "rust_removed": null
+        },
+        "final": {
+          "files": 11,
+          "added": 1006,
+          "removed": 17,
+          "hand_added": 920,
+          "hand_removed": 16,
+          "rust_added": 805,
+          "rust_removed": 1
+        },
+        "repair_delta": {
+          "files": 9,
+          "added": 676,
+          "removed": 193,
+          "hand_added": 597,
+          "hand_removed": 118,
+          "rust_added": 501,
+          "rust_removed": 109
+        }
+      },
+      "repair_price_scenario": {
+        "low_usd": 0.16809201499999998,
+        "high_usd": 0.16809228499999998,
+        "unpriced_calls": 1,
+        "measured_invoice": false,
+        "scope": "Priced resolved hosted repair spans only; unresolved calls and independent review are excluded."
+      }
+    }
+  ],
+  "flint_baseline": {
+    "label": "Flint local baseline",
+    "generation_seconds": 3617.948,
+    "outcome": "Stopped incomplete at the observation limit; no source changes",
+    "repair_attempted": false
+  },
+  "hybrid_source_observations": {
+    "repair_reader_tool_budget": 12,
+    "repair_reader_tools": 25,
+    "visible_answer_word_budget": 500,
+    "visible_answer_words": 217,
+    "tool_errors": 4,
+    "inference_errors": 0,
+    "initial_reader_resolved_calls": 41,
+    "initial_editor_resolved_calls": 24,
+    "initial_editor_unresolved_failed_calls": 1,
+    "repair_editor_calls": 0
+  },
+  "method": {
+    "validation_adaptive": true,
+    "human_assistance": true,
+    "operator_wrong_nix_guidance_added_iteration": true,
+    "deterministic_formatting_assistance_recorded": true,
+    "independent_codex_usage_excluded": true,
+    "restricted_local_phase_builds_on_prior_work": true,
+    "generalized_recipe_candidate_native_end_to_end_validation": false
+  },
+  "license_access": {
+    "whole_stack_open_source": false,
+    "exact_gguf_standalone_redistribution_rights": "Not established",
+    "model_distribution": "Use official managed downloads; no weights bundled"
+  },
+  "public_sources": {
+    "app_setup": "https://docs.github.com/en/copilot/how-tos/github-copilot-app/add-llm-models",
+    "custom_agents": "https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/create-custom-agents-for-cli",
+    "native_orchestration": "https://blog.github.com/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/",
+    "prices": "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing",
+    "client_license": "https://github.com/github/app/blob/main/License.md",
+    "recipes": "https://github.com/bash-bandicoot/copilot-hybrid-agents",
+    "target_project": "https://github.com/himmelblau-idm/himmelblau",
+    "hardware": "https://www.asus.com/laptops/for-creators/proart/proart-p14-h7407/techspec/"
+  },
+  "test_machine": {
+    "model": "ASUS ProArt P14 H7407BA",
+    "processor": "RTX Spark N1X",
+    "cpu_cores": 20,
+    "gpu": "6144-core Blackwell RTX",
+    "installed_memory_gib": 128,
+    "windows_architecture": "ARM64",
+    "os_visible_memory_gib_approx": 64,
+    "gpu_allocation_mib": 63936,
+    "memory_accounting": "Observed allocations of installed memory, not additional physical RAM or universal settings",
+    "client_version": "1.5.0",
+    "bundled_engine_version": "1.0.115-7",
+    "local_runtime": "llama.cpp b11803, GPU offload",
+    "local_mai_artifact": "MAI Code 1.1 Flash, managed Q2_XS",
+    "build_environment": "Ubuntu 24.04.5 ARM64, Rust 1.100.1, two build jobs, separate warm repair caches"
+  }
+}

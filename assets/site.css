@@ -65,3 +65,5 @@ p { margin: 0 0 1rem; }
   h1 { font-size: 22pt; }
   body { font-size: 11pt; }
 }
+
+.project-item + .project-item { margin-top: 1rem; }
