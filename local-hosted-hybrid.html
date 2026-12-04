@@ -1,105 +1,209 @@
 <!doctype html>
+
 <html lang="en">
+
 <head>
+
   <meta charset="utf-8">
+
   <meta name="viewport" content="width=device-width, initial-scale=1">
+
   <meta name="description" content="One task comparing local, hosted and hybrid coding workflows, including assisted repairs and bounded acceptance.">
+
   <meta name="robots" content="index, follow">
+
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-FBnDqdmFGgFSZ2Us5qJC4gevWjxY8wgmhhd72Vi97mU=' 'sha256-iIQk5zHoIFUs+lAlhqd9cDATS5Fa62JpJD8aPVNyoo4='; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+
   <link rel="canonical" href="https://bash-bandicoot.github.io/local-hosted-hybrid.html">
+
   <meta property="og:type" content="website">
+
   <meta property="og:title" content="Local, hosted, and hybrid coding agents — Kirill Kogan">
+
   <meta property="og:description" content="One task comparing local, hosted and hybrid coding workflows, including assisted repairs and bounded acceptance.">
+
   <meta property="og:url" content="https://bash-bandicoot.github.io/local-hosted-hybrid.html">
+
   <title>Local, hosted, and hybrid coding agents — Kirill Kogan</title>
+
   <script src="assets/theme.js?v=888424e731e8" integrity="sha256-iIQk5zHoIFUs+lAlhqd9cDATS5Fa62JpJD8aPVNyoo4="></script>
+
   <link rel="stylesheet" href="assets/site.css?v=248249adb302">
+
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Local, hosted, and hybrid coding agents","author":{"@type":"Person","name":"Kirill Kogan"},"datePublished":"2026-12-03","url":"https://bash-bandicoot.github.io/local-hosted-hybrid.html","inLanguage":"en"}</script>
+
   <link rel="stylesheet" href="assets/article.css?v=656cd4b902c4">
+
 </head>
+
 <body>
+
   <a class="skip-link" href="#main">Skip to content</a>
+
   <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode" hidden><span class="theme-icon" aria-hidden="true"></span></button>
+
   <div class="page site-layout">
+
     <aside class="sidebar" aria-label="About Kirill Kogan">
+
       <a class="avatar-link" href="https://github.com/bash-bandicoot" rel="me"><img class="avatar" src="assets/avatar.jpg" width="128" height="128" alt="GitHub avatar for Kirill Kogan" decoding="async"></a>
+
       <section id="about" class="sidebar-about" aria-labelledby="author-name" tabindex="-1">
+
         <p class="author-name" id="author-name">Kirill Kogan</p>
+
         <a class="author-handle" href="https://github.com/bash-bandicoot" rel="me">bash-bandicoot</a>
+
         <p class="bio">Linux, identity, developer tools, and local AI. I care about clear explanations and behavior I can verify.</p>
+
       </section>
+
       <nav class="sidebar-nav" aria-label="Main navigation">
+
         <a href="index.html">Home</a>
+
         <a href="index.html#about">About</a>
+
         <a href="https://github.com/bash-bandicoot" rel="me">GitHub</a>
         <a href="https://github.com/github/app#install">GitHub Copilot app</a>
+
       </nav>
+
       <section class="sidebar-project" aria-labelledby="project-heading">
+
         <h2 id="project-heading">Projects</h2>
+
         <div class="project-item">
+
           <a href="https://github.com/himmelblau-idm/himmelblau">Himmelblau</a>
+
           <p>A Linux identity project I work with.</p>
+
         </div>
+
         <div class="project-item">
+
           <a href="https://github.com/bash-bandicoot/copilot-hybrid-agents">GitHub Copilot agent recipes</a>
+
           <p>Native agents, local workers, and measured limits.</p>
+
         </div>
+
       </section>
+
     </aside>
+
     <main id="main" class="main-column">
+
       <article class="comparison-article">
+
         <header><h1>Local, hosted, and hybrid coding agents</h1><p class="post-meta">First published <time datetime="2026-12-03">December 3, 2026</time></p><p class="article-deck">What the complete workflow produced, what it took to repair, and which observations I can defend.</p></header>
+
         <p>I wanted to find out how much useful coding work I could keep on my machine while retaining hosted planning and review. I compared three <a href="https://github.com/github/app#install">GitHub Copilot app</a> workflows on one Linux identity task: Fusion Standard, local MAI, and a hosted parent with required-local workers.</p>
+
         <p>The workload was <a href="https://github.com/himmelblau-idm/himmelblau">Himmelblau</a>, a primarily Rust Linux identity project. I asked for an opt-in operating mode and CLI that preserve the existing local Linux PAM/NSS login stack while reusing existing enrollment and SSO paths. Shell packaging hooks, Nix settings, Python generation and generated documentation also mattered. Reusing those paths did not establish live enrollment or SSO acceptance.</p>
+
         <p>My unit of comparison is the resulting change and the work needed to reach bounded acceptance. A finished turn is not a feature acceptance. These are three actual campaigns with evolving checks and human assistance, not a blind model trial.</p>
+
         <p>Fusion Standard served hosted MAI Code 2 Flash during initial generation and GPT-6 Luna during repair. The hybrid parent used GPT-6 Luna with MAI Code 1.1 Flash local workers. The hosted model therefore was not held constant across every phase: this compares the observed workflows, rather than isolating an intrinsic model-speed difference.</p>
+
         <h2>Generation is only the first stage</h2>
+
         <p>I preserved the initial patches before correcting them, then ran repair rounds against independently identified behavior gaps. Blocked attempts and earlier unsuccessful work remain counted. I also retained the separate Flint baseline: it stopped incomplete at its observation limit without source changes. There was no implementation to repair, so I did not manufacture a comparable repair phase.</p>
+
         <div class="article-table" role="region" aria-label="Agent time: generation and assisted repair; scroll horizontally if needed" tabindex="0"><table><caption>Agent time: generation and assisted repair</caption><thead><tr><th scope="col">Workflow</th><th scope="col">Initial</th><th scope="col">Repair</th><th scope="col">Cumulative</th><th scope="col">Outcome</th></tr></thead><tbody><tr><th scope="row">Fusion Standard (App)</th><td>8m 29.9s</td><td>16m 51.4s</td><td>25m 21.4s</td><td>Bounded pass</td></tr><tr><th scope="row">Local MAI</th><td>18m 0.6s</td><td>107m 36.0s</td><td>125m 36.6s</td><td>Bounded pass</td></tr><tr><th scope="row">Hosted parent + local workers</th><td>27m 55.6s</td><td>20m 38.4s</td><td>48m 34.0s</td><td>Bounded pass</td></tr><tr><th scope="row">Flint local baseline</th><td>60m 17.9s</td><td>Not attempted</td><td>Incomplete</td><td>No implementation</td></tr></tbody></table></div>
+
         <figure class="article-plot" tabindex="0" role="group" aria-label="Cumulative agent time split into initial generation and assisted repair"><img src="assets/workflow-time.svg" alt="Cumulative agent time split into initial generation and assisted repair" width="720" height="310"><figcaption>Active agent roots, not complete research or delivery time. Operator gaps and independent review are excluded; attributed post-root work is tracked separately. Flint is an incomplete initial-only outcome.</figcaption></figure>
+
         <p>The columns separate initial generation from repair. The totals add those two root-time measures. They do not add overlapping model durations or operator-run validation a second time, and they do not include every minute I spent conducting the experiment.</p>
+
         <h2>Acceptance changed as I learned</h2>
+
         <p>The checks grew as I found configuration, packaging, upgrade and command paths that needed attention. I checked the unchanged starting point when toolchain failures made attribution uncertain. All three final snapshots passed their executed bounded suites; their different test counts do not rank quality.</p>
+
         <div class="article-table" role="region" aria-label="Executed checks on the final snapshots; scroll horizontally if needed" tabindex="0"><table><caption>Executed checks on the final snapshots</caption><thead><tr><th scope="col">Workflow</th><th scope="col">Rust tests</th><th scope="col">Installer cases</th><th scope="col">Nix modes</th><th scope="col">Compiled CLI actions</th></tr></thead><tbody><tr><th scope="row">Fusion Standard (App)</th><td>82</td><td>33</td><td>2</td><td>2</td></tr><tr><th scope="row">Local MAI</th><td>79</td><td>33</td><td>2</td><td>6</td></tr><tr><th scope="row">Hosted parent + local workers</th><td>88</td><td>33</td><td>2</td><td>7</td></tr></tbody></table></div>
+
         <p>This was adaptive, assisted validation. I supplied diagnostics, used fresh contexts, and recorded deterministic formatting assistance. The final restricted local attempt built on earlier work rather than restarting the task. I also gave an incorrect Nix global-configuration path in one feedback round, adding an iteration. That detour belongs to my guidance and cannot be attributed solely to the model.</p>
-        <p>I used Codex for independent review and validation. Its work, test-tool authoring and model usage sit outside the GitHub Copilot counters. Those counters are not the complete effort or cost of this research.</p>
+
+        <p>I reviewed and validated the patches independently. The GitHub Copilot counters exclude that work and the time spent writing test tools.</p>
+
         <h2>The bounded pass has limits</h2>
+
         <p>None of these checks establishes complete live enrollment, browser SSO, existing-installation migration or full upstream package and GUI acceptance. Fusion's direct runtime entrypoint behavior and broader package coverage remain unverified.</p>
+
         <p>The local MAI result needs a specific qualification: its mode command relies on file permissions rather than an explicit effective-user-ID guard. The six compiled fixture actions include successful privileged persistence to local mode and restoration to integrated mode, plus expected non-root write failures. Those fixtures do not establish live enrollment or SSO behavior. Source review also found a configuration-parse failure path that logs an error and returns success; the executed negative tests did not cover that path.</p>
+
         <h2>Route evidence beats labels</h2>
+
         <p>I distinguish resolved model evidence from inference about a route. A worker named “local,” a requested model, or a picker label is insufficient by itself. Unknown actual models stay unknown.</p>
+
         <div class="article-table" role="region" aria-label="Repair-phase model-call attribution; scroll horizontally if needed" tabindex="0"><table><caption>Repair-phase model-call attribution</caption><thead><tr><th scope="col">Workflow</th><th scope="col">Hosted, resolved</th><th scope="col">Local, resolved</th><th scope="col">Local, inferred</th><th scope="col">Unknown</th></tr></thead><tbody><tr><th scope="row">Fusion Standard (App)</th><td>89</td><td>0</td><td>0</td><td>1</td></tr><tr><th scope="row">Local MAI</th><td>0</td><td>471</td><td>6</td><td>9</td></tr><tr><th scope="row">Hosted parent + local workers</th><td>82</td><td>26</td><td>0</td><td>1</td></tr></tbody></table></div>
+
         <figure class="article-plot" tabindex="0" role="group" aria-label="Repair model calls split by resolved hosted, resolved local, inferred local and unknown attribution"><img src="assets/repair-routes.svg" alt="Repair model calls split by resolved hosted, resolved local, inferred local and unknown attribution" width="720" height="310"><figcaption>Repair phase only. Call counts are not token counts, cost or a quality score. Inferred local compactions remain distinct from resolved local model calls.</figcaption></figure>
+
         <p>The local-selected campaign had no resolved hosted calls, but unresolved helpers prevent proving that every call was local or free of hosted charges. Its 6 inferred local compactions are separate from 471 resolved local calls.</p>
+
         <p>Hybrid repair used 82 resolved hosted calls and 26 local-reader calls, with 1 unresolved compaction. No local editor ran in repair. Initial generation did use both workers: 41 resolved reader calls and 24 resolved editor calls, plus an unresolved failed editor call.</p>
+
         <p>The hosted parent receives worker results and may inspect edits. Local inference for a subtask does not make the whole workflow offline or keep all task information on the device.</p>
+
         <h2>Some constraints worked; one did not</h2>
+
         <p>The hybrid reader's required local model selection was verified, but it made 25 tool calls against a 12-call instruction budget. Its visible answer was 217 words against a 500-word limit. Functional acceptance and model pinning did not enforce a tool quota.</p>
+
         <p>There were 4 tool errors and 0 inference errors in hybrid repair. Zero inference errors does not mean an error-free workflow. Prompt budgets are soft instructions, not the runtime-bounded execution described for native orchestration.</p>
+
         <div class="article-table" role="region" aria-label="Repair tool execution and inference errors; scroll horizontally if needed" tabindex="0"><table><caption>Repair tool execution and inference errors</caption><thead><tr><th scope="col">Workflow</th><th scope="col">Tool calls</th><th scope="col">Tool errors</th><th scope="col">Inference errors</th></tr></thead><tbody><tr><th scope="row">Fusion Standard (App)</th><td>176</td><td>3</td><td>0</td></tr><tr><th scope="row">Local MAI</th><td>496</td><td>24</td><td>1</td></tr><tr><th scope="row">Hosted parent + local workers</th><td>181</td><td>4</td><td>0</td></tr></tbody></table></div>
+
         <h2>Code size describes scope</h2>
+
         <div class="article-table" role="region" aria-label="Physical patch scope; additions / deletions; scroll horizontally if needed" tabindex="0"><table><caption>Physical patch scope; additions / deletions</caption><thead><tr><th scope="col">Workflow</th><th scope="col">Initial full patch</th><th scope="col">Final full patch</th><th scope="col">Final authored code</th><th scope="col">Final Rust</th><th scope="col">Repair-only delta</th></tr></thead><tbody><tr><th scope="row">Fusion Standard (App)</th><td>+252 / −22</td><td>+520 / −25</td><td>+425 / −24</td><td>+271 / −4</td><td>+337 / −72</td></tr><tr><th scope="row">Local MAI</th><td>+126 / −3</td><td>+427 / −51</td><td>+373 / −50</td><td>+162 / −19</td><td>+334 / −81</td></tr><tr><th scope="row">Hosted parent + local workers</th><td>+577 / −71</td><td>+1,006 / −17</td><td>+920 / −16</td><td>+805 / −1</td><td>+676 / −193</td></tr></tbody></table></div>
+
         <p>These are physical additions and deletions, including tests, comments and blank lines. Authored code is separated from generated output; the compatibility adapter is excluded. Repair-only deltas use each workflow's original patch as their base. A bigger patch can do unnecessary work, and a small patch can omit the feature. I do not turn line count into a quality score.</p>
+
         <h2>Price scenarios are not cash savings</h2>
+
         <div class="article-table" role="region" aria-label="Public repair token-price scenarios, priced spans only; scroll horizontally if needed" tabindex="0"><table><caption>Public repair token-price scenarios, priced spans only</caption><thead><tr><th scope="col">Workflow</th><th scope="col">Resolved hosted calls</th><th scope="col">Price scenario (USD)</th><th scope="col">Unpriced calls</th></tr></thead><tbody><tr><th scope="row">Fusion Standard (App)</th><td>89</td><td>$0.164584</td><td>1</td></tr><tr><th scope="row">Local MAI</th><td>0</td><td>No resolved hosted usage</td><td>9</td></tr><tr><th scope="row">Hosted parent + local workers</th><td>82</td><td>$0.168092</td><td>1</td></tr></tbody></table></div>
+
         <p>The table covers priced resolved hosted repair spans only. <a href="https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing">Published GitHub Copilot rates</a>, cache reads and cache writes produce list-value scenarios, not invoices. Unpriced or missing-usage calls prevent a complete bound. The local-selected row is not proof of zero cost. Included credits, subscriptions and account terms change cash spend; local execution also consumes hardware and energy.</p>
+
         <h2>Machine and local setup</h2>
+
         <p>I ran this on an <a href="https://www.asus.com/laptops/for-creators/proart/proart-p14-h7407/techspec/">ASUS ProArt P14 H7407BA</a> with an RTX Spark N1X: 20 CPU cores, a 6,144-core Blackwell RTX GPU, and 128 GiB installed memory. Windows 11 ARM64 reported about 64 GiB OS-visible, while the GPU allocation was 63,936 MiB. Those are allocations of the installed memory, not extra physical RAM or a universal tuning recipe.</p>
+
         <p>The client was GitHub Copilot app 1.5.0, with bundled engine 1.0.115-7. Local MAI used the managed MAI Code 1.1 Flash Q2_XS artifact through llama.cpp b11803 with GPU offload. Each build/test environment used Ubuntu 24.04.5 ARM64, Rust 1.100.1, two build jobs, and a separate warmed repair cache.</p>
+
         <p>For a new machine, use the supported managed download first. The <a href="https://docs.github.com/en/copilot/how-tos/github-copilot-app/add-llm-models">current setup guide</a> lists 96 GB available combined memory and 60 GB disk for MAI; Flint lists 48 GB and 23 GB. Match the runtime to the CPU architecture and GPU driver. Preview access and account policies still apply; an RTX product label alone is insufficient. Ollama is an optional alternative for compatible user-supplied models, not the runtime measured here.</p>
+
         <h2>Reproduction and access</h2>
+
         <p>The <a href="assets/comparison-data.json">sanitized aggregate dataset</a> supplies the chart and table values. The task used the public <a href="https://github.com/himmelblau-idm/himmelblau">Himmelblau project</a>. A reproduction must record the starting revision, client/runtime versions, selected models, actual routes, adapter and test boundaries; different accounts and model pools can behave differently.</p>
+
         <p>Use the <a href="https://docs.github.com/en/copilot/how-tos/github-copilot-app/add-llm-models">official managed-model setup instructions</a>. Compatible hardware, free memory, storage, preview access and account policies still apply. The <a href="https://github.com/github/app/blob/main/License.md">client license</a> and hosted services are proprietary; runtime components and weights have separate terms. I have not established standalone redistribution rights for the exact GGUF package used. A differently licensed export does not settle that artifact's rights. Download through the supported managed route rather than rehosting weights.</p>
+
         <h2>This uses native features</h2>
+
         <p>The <a href="https://blog.github.com/ai-and-ml/github-copilot/project-hydrafusion-frontier-quality-via-multi-model-orchestration/">HydraFusion research announcement</a> describes runtime orchestration and an evaluated hosted pool. HydraFusion can be used through GitHub Copilot CLI’s research preview; its published hosted-pool evaluation does not establish laptop-local routing. Eligible App-local selection with Fusion Standard is documented separately.</p>
+
         <p>The <a href="https://github.com/bash-bandicoot/copilot-hybrid-agents">experimental recipe repository</a> packages <a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/create-custom-agents-for-cli">native configuration</a>, worker pins and task contracts. It introduces no orchestration engine. The source workflow passed its bounded suite; the generalized package has fixture checks, not a new end-to-end native model validation.</p>
+
         <p>To try the recipes, clone that repository, inspect the three profiles, and run <code>./Install-Agents.ps1 -Repository 'path/to/your/repository' -DryRun</code> in PowerShell 7. Review the plan before installing. Choose a hosted model for the parent, verify the exact local worker model is available, and test a small reader assignment before relying on the setup. The target is a local Git checkout; it does not need to be hosted on GitHub.</p>
+
         <p>Use the local reader for named-file inventories and factual summaries. Use the local editor for a small, specified mechanical edit whose result the parent can test. Keep architecture, security policy, credentials and final review with the parent. Skip delegation when it adds no useful work.</p>
+
         <h2>What I would choose</h2>
+
         <p>For this task, I would start with Fusion Standard and independent behavioral checks. It reached bounded acceptance with the shortest measured agent time and a focused change to review. Hybrid demonstrated explicit local delegation, while adding workflow time and exposing a budget-enforcement limit.</p>
+
         <p>The local run needed substantially more assisted repair, including detours caused by my own feedback. I would not turn this campaign into a universal capability ranking. My practical takeaway is to preserve the first artifact, count the repair work, verify the route and test the behavior that matters.</p>
+
       </article>
+
     </main>
+
   </div>
+
 </body>
+
 </html>
+

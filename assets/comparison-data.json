@@ -243,7 +243,7 @@
     "human_assistance": true,
     "operator_wrong_nix_guidance_added_iteration": true,
     "deterministic_formatting_assistance_recorded": true,
-    "independent_codex_usage_excluded": true,
+    "independent_review_usage_excluded": true,
     "restricted_local_phase_builds_on_prior_work": true,
     "generalized_recipe_candidate_native_end_to_end_validation": false
   },
