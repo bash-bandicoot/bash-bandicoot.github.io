@@ -8,30 +8,30 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <meta name="description" content="A fresh Himmelblau comparison with hosted and local coding models and independent Ubuntu WSL checks.">
+  <meta name="description" content="Five GitHub Copilot workflows on one Himmelblau feature, with Ubuntu checks, telemetry, and the patch I took upstream.">
 
   <meta name="robots" content="index, follow">
 
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-56LKvwCxki3AZmc6aqsMCodrYKXcHyHklHd4jfOpEsk=' 'sha256-iIQk5zHoIFUs+lAlhqd9cDATS5Fa62JpJD8aPVNyoo4=' 'sha256-jHPaafR7qDK8UB9SAvceoIt6ql4pJ4pkGkCbgK3FCkE=' https://giscus.app/client.js; style-src 'self' https://giscus.app/default.css; frame-src https://giscus.app; img-src 'self'; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MVoKPX7koyGlTa8a/bkPrautq4D1efsYdwpwqamZuOM=' 'sha256-iIQk5zHoIFUs+lAlhqd9cDATS5Fa62JpJD8aPVNyoo4=' 'sha256-jHPaafR7qDK8UB9SAvceoIt6ql4pJ4pkGkCbgK3FCkE=' https://giscus.app/client.js; style-src 'self' https://giscus.app/default.css; frame-src https://giscus.app; img-src 'self'; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 
   <link rel="canonical" href="https://bash-bandicoot.github.io/local-model-rerun.html">
   <meta name="giscus:backlink" content="https://bash-bandicoot.github.io/local-model-rerun.html">
 
   <meta property="og:type" content="article">
 
-  <meta property="og:title" content="Five coding workflows on the same Linux task — Kirill Kogan">
+  <meta property="og:title" content="Local, hosted, and hybrid coding on one Linux task — Kirill Kogan">
 
-  <meta property="og:description" content="A fresh Himmelblau comparison with hosted and local coding models and independent Ubuntu WSL checks.">
+  <meta property="og:description" content="Five GitHub Copilot workflows on one Himmelblau feature, with Ubuntu checks, telemetry, and the patch I took upstream.">
 
   <meta property="og:url" content="https://bash-bandicoot.github.io/local-model-rerun.html">
 
-  <title>Five coding workflows on the same Linux task — Kirill Kogan</title>
+  <title>Local, hosted, and hybrid coding on one Linux task — Kirill Kogan</title>
 
   <script src="assets/theme.js?v=888424e731e8" integrity="sha256-iIQk5zHoIFUs+lAlhqd9cDATS5Fa62JpJD8aPVNyoo4="></script>
 
   <link rel="stylesheet" href="assets/site.css?v=248249adb302">
 
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Five coding workflows on the same Linux task","author":{"@type":"Person","name":"Kirill Kogan"},"datePublished":"2026-12-03","url":"https://bash-bandicoot.github.io/local-model-rerun.html","inLanguage":"en"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Local, hosted, and hybrid coding on one Linux task","author":{"@type":"Person","name":"Kirill Kogan"},"datePublished":"2026-12-03","url":"https://bash-bandicoot.github.io/local-model-rerun.html","inLanguage":"en","dateModified":"2026-12-11"}</script>
 
   <link rel="stylesheet" href="assets/article.css?v=0e4fa8b4f856">
   <script src="assets/feedback.js?v=8c73da69f47b" integrity="sha256-jHPaafR7qDK8UB9SAvceoIt6ql4pJ4pkGkCbgK3FCkE=" defer></script>
@@ -96,50 +96,81 @@
     <main id="main" class="main-column">
   <article class="comparison-article">
     <header>
-      <h1>Five coding workflows on the same Linux task</h1>
+      <h1>Local, hosted, and hybrid coding on one Linux task</h1>
       <p class="post-meta"><time datetime="2026-12-03">December 3, 2026</time></p>
-      <p class="article-deck">Fresh Himmelblau patches and what their Ubuntu checks showed.</p>
+      <p class="article-deck">Five GitHub Copilot workflows, independent Ubuntu checks, and the patch I took upstream.</p>
     </header>
-    <p>I repeated the Himmelblau task with hosted MAI, local MAI and Flint, and a hosted coordinator paired with each local worker. The goal was to add an opt-in CLI workflow that keeps local Linux login behavior while using supported device enrollment and sign-in paths. The earlier comparison includes work done after the initial patches. This follow-up compares fresh runs and counts Flint’s assisted recovery separately. <a href="local-hosted-hybrid.html">Earlier comparison</a> · <a href="https://github.com/github/app#install">GitHub Copilot app</a></p>
-    <p>The original work led to my upstream draft for local-account SSO. It adds an option that disables Himmelblau’s PAM and NSS login integration while keeping the daemon and broker available. I prepared it with GitHub Copilot, reviewed the implementation and brought it onto a later upstream base. These reruns compare separate implementation alternatives, with WSL results tied to the snapshots listed here. <a href="https://github.com/himmelblau-idm/himmelblau/pull/2087">Himmelblau PR #2087</a></p>
-    <p>The current draft includes a focused follow-up. The locked CLI/PAM/NSS build, 632 default-workspace Rust tests, all-features Clippy and seven isolated CLI/PAM checks passed on Ubuntu ARM64. Live enrollment and SSO still need testing. <a href="https://github.com/himmelblau-idm/himmelblau/pull/2087/commits/54c6c299f05885e80ddaa3686006ae8692f94629">PR commit <code>54c6c299f058</code></a></p>
-    <h2>How I ran it</h2>
-    <p>I used the same substantive brief and a fresh checkout at <code>ec8942de0c2d3a3f77508615eede8481215972ce</code> for each workflow. Model settings and worker instructions varied. I set no elapsed cutoff and made no feature-code edits. During the first Flint execution I sent one tooling correction in the same interaction. I stopped it after the tool protocol continued failing and recorded the assisted recovery and follow-up separately. <a href="https://github.com/himmelblau-idm/himmelblau/tree/ec8942de0c2d3a3f77508615eede8481215972ce">Starting revision</a></p>
-    <p>I froze each snapshot and checked available patches on Ubuntu 24.04.5 ARM64 in WSL with Rust 1.100.1. A shared adapter addressed compatibility with the historical base. It is excluded from patch size. I checked core builds, focused Rust suites, applicable CLI cases, installer behavior, Nix integration, and generated files. I used disposable fixtures for configuration and login files. Timings show agent work and tool waits. Some checks overlapped application activity.</p>
-    <h3>Test setup</h3>
-    <p>I ran the coding workflows on an ASUS ProArt P14 (H7407BA) with an NVIDIA RTX Spark N1X and integrated Blackwell RTX graphics. The host used Windows 11 Enterprise ARM64 26H1 (build 28000.3501) and NVIDIA driver 616.62. The Ubuntu WSL environment above was used for validation. <a href="https://www.asus.com/us/news/proart-rtxspark-buynow/">ASUS ProArt P14 specifications</a></p>
-    <p>The app did not offer a named hosted MAI selection. With Fusion Standard selected and automatic local routing disabled, all 107 observed calls for that workflow resolved to hosted MAI Code 2 Flash. The local MAI run recorded 97 resolved on-device model calls and one compaction classified as local from its loopback route.</p>
-    <div class="article-table" role="region" aria-label="Workflow results. Scroll horizontally if needed." tabindex="0">
+    <p>I wanted to see how much of a real coding task I could keep on my laptop. I used <a href="https://github.com/github/app/releases/tag/v1.5.0">GitHub Copilot app 1.5.0</a> with my personal GitHub account and a public checkout of <a href="https://github.com/himmelblau-idm/himmelblau">Himmelblau</a>, a Linux identity project. I asked for an opt-in CLI workflow that lets users keep their local Linux login through PAM and NSS while using Himmelblau’s Entra enrollment and broker SSO. The work touched Rust, shell packaging hooks, Nix settings, Python generators, and generated documentation.</p>
+    <p>Fusion Standard produced the strongest fresh patch and the fastest result that passed my bounded checks after repair. A hosted coordinator did delegate work to both local models, but the hybrid patches needed additional work to build. <a href="https://github.com/himmelblau-idm/himmelblau/pull/2087">Himmelblau PR #2087</a> is the upstream contribution that grew out of the experiment.</p>
+
+    <h2>Test machine and methodology</h2>
+    <p>I ran the coding workflows on an <a href="https://www.asus.com/laptops/for-creators/proart/proart-p14-h7407/techspec/">ASUS ProArt P14 (H7407BA)</a> with an NVIDIA RTX Spark N1X, an integrated 6,144-core NVIDIA Blackwell RTX GPU, and 128 GiB of unified memory. The host ran Windows 11 Enterprise 26H1 ARM64 (build 28000.3501) with NVIDIA driver <strong>616.62</strong>. Local inference used llama.cpp b11803 with GPU offload. I validated the resulting Linux patches in Ubuntu 24.04.5 ARM64 under WSL with Rust 1.100.1.</p>
+    <p>In the first round I saved each initial patch, ran independent checks, and gave the agents feedback for repairs. The checks evolved as I found more behavior to cover. For the five-workflow rerun, each agent started with the same task and a fresh checkout at <a href="https://github.com/himmelblau-idm/himmelblau/tree/ec8942de0c2d3a3f77508615eede8481215972ce"><code>ec8942de0c2d</code></a>. I froze each patch before validation and made no feature-code edits. A shared compatibility adapter for the historical checkout is excluded from the line counts. Flint’s tool correction and later recovery attempts are included in its elapsed time.</p>
+    <p>I checked locked builds, focused Rust tests, compiled CLI behavior, package hooks, both Nix modes, and generated files as applicable. Installer fixtures checked whether disabling integration preserved the existing login files. Agent times include tool waits and exclude independent validation and operator gaps. The hosted control and hybrid MAI ran concurrently for part of the measurement. The benchmark checked patch behavior in fixtures. Live device enrollment, MFA, browser SSO, and migration were outside its scope.</p>
+
+    <h2>Five fresh runs</h2>
+    <p>For the hosted control I selected Fusion Standard and disabled automatic local routing. The telemetry resolved all 107 model calls to hosted MAI Code 2 Flash. The solo local runs used MAI Code 1.1 Flash and Flint NVFP4.</p>
+    <div class="article-table" role="region" aria-label="Fresh workflow results. Scroll horizontally if needed." tabindex="0">
       <table>
-        <caption>First-pass patches and independent Ubuntu WSL checks</caption>
+        <caption>Fresh patches and independent Ubuntu WSL checks</caption>
         <thead>
           <tr><th scope="col">Workflow</th><th scope="col">Agent time</th><th scope="col">Patch size</th><th scope="col">WSL results</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">Hosted MAI Code 2 Flash</th><td>16m 32.1s</td><td>13 files, +385/−9</td><td>Core built. Rust 81 passed, 1 failed. CLI 11/12. Installer 24/33. Nix 1/2.</td></tr>
+          <tr><th scope="row">Fusion Standard → hosted MAI Code 2 Flash</th><td>16m 32.1s</td><td>13 files, +385/−9</td><td>Core built. Rust 81 passed, 1 failed. CLI 11/12. Installer 24/33. Nix 1/2.</td></tr>
           <tr><th scope="row">Local MAI Code 1.1 Flash</th><td>15m 18.8s</td><td>3 files, +27/−1</td><td>Core built. Rust 77/77. No new CLI. Installer 15/33. Nix 1/2.</td></tr>
-          <tr><th scope="row">Local Flint</th><td>19m 6.7s across three executions</td><td>0 bytes</td><td>No patch to build or test.</td></tr>
-          <tr><th scope="row">Hosted coordinator + local MAI</th><td>11m 15.3s</td><td>14 files, +366/−26</td><td>Core build failed in new CLI. Shared Rust 78/78. CLI behavior blocked. Installer 15/33. Nix 2/2.</td></tr>
-          <tr><th scope="row">Hosted coordinator + local Flint</th><td>15m 52.1s</td><td>12 files, +273/−23</td><td>Locked build blocked by the missing PAM dependency update in Cargo.lock. Rust 0 run and compiled CLI 0 run. Installer 15/33 (opt-out 4/18). Nix 0/2. Generated artifacts matched.</td></tr>
+          <tr><th scope="row">Local Flint NVFP4</th><td>19m 6.7s across three attempts</td><td>No changes</td><td>No patch to build or test.</td></tr>
+          <tr><th scope="row">Hosted coordinator + local MAI</th><td>11m 15.3s</td><td>14 files, +366/−26</td><td>Core build failed in the new CLI. Shared Rust 78/78. Installer 15/33. Nix 2/2.</td></tr>
+          <tr><th scope="row">Hosted coordinator + local Flint</th><td>15m 52.1s</td><td>12 files, +273/−23</td><td>Locked build blocked by an outdated lockfile. Installer 15/33. Nix 0/2. Generated files matched.</td></tr>
         </tbody>
       </table>
     </div>
-    <figure class="article-plot" tabindex="0" aria-label="Workflow chart. Scroll horizontally if needed."><img src="assets/fresh-copilot-workflows.png" alt="Agent elapsed time and passed installer opt-out fixtures by workflow"><figcaption>Agent elapsed time includes tool waits and assisted recovery where recorded. Installer opt-out results are shown for workflows that produced a testable patch.</figcaption></figure>
-    <h2>Where the patches differed</h2>
-    <p>Hosted MAI built and passed the isolated account link, status and unlink actions. It checked for a local account and rejected writes by a non-root caller. It preserved 15 of 18 installer opt-out cases. Direct PAM configuration still changed four fixture files in local mode, and the Nix option left default login integration active. The dedicated cache roundtrip unit test failed under the unprivileged build identity. The compiled fixture showed a stored name link. Live broker ownership and SSO were outside that check.</p>
-    <p>Local MAI described an existing enrollment setting and added one assertion. The installer failed all 18 opt-out preservation checks and the CLI remained unchanged. The old paths still built and passed their focused Rust tests.</p>
-    <p>Solo Flint produced no source edits. The initial execution ended after repeated tool protocol failures. Its assisted recovery ran for another 4m 40.6s using a restricted tool set. The tools returned successfully, but Flint repeated the same search 90 times. A separate 11.3-second follow-up also ended without a patch. Across the three executions I recorded 250 resolved local calls, one unresolved aborted span, and 70 errors in 261 tool calls. With zero patch bytes, there was nothing to validate in WSL.</p>
-    <p>The hosted coordinator with local MAI produced a persistent mode and effective Nix integration gates. Its new CLI called a method absent from the locked dependency, which blocked the compiled CLI checks. It preserved 6 of 18 installer opt-out cases. Debian's GDM PAM edit and static map ownership still need review.</p>
-    <p>Hybrid Flint introduced the login integration setting and gated six NSS paths and four PAM paths. It reused the existing identity mapping and broker flow. The frozen patch added a PAM test dependency without updating the lockfile, which blocked the locked build before compilation. The Debian and RPM PAM hooks preserved fixture files with explicit disabled mode selected. The NSS package hook still changed its fixture. Both Nix evaluations failed because the module read the option at the wrong level. The generated man and Nix files matched. Independent WSL core and behavior phases took 26.2 seconds combined.</p>
-    <h2>What the local worker did</h2>
-    <p>Hybrid MAI recorded 62 hosted MAI Code 2 Flash calls and 20 local MAI reader calls. The worker used 19 tools against a requested budget of 12, and its 273-word answer fit the 500-word limit. The coordinator supplied a task-level model argument that matched the worker profile. The resolved local route and the source of model selection are separate observations. No local editor ran during that workflow. Hybrid Flint added 80 hosted MAI Code 2 Flash calls, 11 local Flint reader calls, and 58 local Flint editor calls. Its reader and editor used 32 and 73 tools respectively against a requested 12 each. The editor made four successful edits to the Rust configuration and created its XML definition. Their added text survived in the frozen patch. The parent selected Flint explicitly in both dispatches.</p>
-    <p>The Himmelblau source and hybrid agent recipes are publicly available under their repositories’ licenses. To try hybrid delegation, install the three profiles in a disposable checkout and start a fresh GitHub Copilot app session with a supported local model. Select the custom coordinator and use a small reader task to verify the actual model and selection source before trusting a larger run. The GitHub Copilot app, hosted access and local model packages have their own distribution and compatibility requirements. <a href="https://github.com/bash-bandicoot/copilot-hybrid-agents">Agent recipes and setup</a> · <a href="https://docs.github.com/en/copilot/how-tos/github-copilot-app/add-llm-models">GitHub Copilot model setup</a></p>
-    <h2>Telemetry and cost</h2>
-    <p>Hosted token list prices were $0.090–$0.113 for hosted MAI, $0.061–$0.075 for hybrid MAI, and $0.056–$0.067 for hybrid Flint. Hybrid Flint made 80 hosted calls versus 62 in hybrid MAI but had a lower list-price range. Call count alone misses input volume, cache reuse, and output. Solo Flint had the shortest median resolved inference span at about 1.25 seconds and the most active agent time, with retries and repeated searches consuming that time. The local-only runs had zero observed hosted inference. These figures exclude local power and hardware costs, subscription charges, and any realized savings.</p>
-    <p><a href="assets/fresh-route-summary.json">Download the aggregate route and token usage data</a></p>
-    <h2>Which code I would take forward</h2>
-    <p>Hosted MAI via Fusion produced the strongest fresh patch. It built all six targets, passed 11 of 12 compiled CLI checks and preserved 15 of 18 opt-out installer fixtures. Its direct PAM configuration still rewrote four fixture files. The two hybrid patches both failed their locked builds, and neither solo local run implemented the feature. Across the earlier assisted phase, repaired Fusion was the best model-produced starting point for this feature. I kept the reviewed implementation on the upstream draft and added a focused follow-up for the PAM behavior and CLI diagnostics. That draft is the real contribution that came out of this experiment.</p>
-    <p>These checks cover build and fixture behavior for the exact patches. Live enrollment, account ownership, migration from a configured machine, MFA, and browser SSO were outside the test scope.</p>
+    <figure class="article-plot" tabindex="0" aria-label="Workflow chart. Scroll horizontally if needed.">
+      <img src="assets/fresh-copilot-workflows.png" alt="Agent elapsed time and passed installer opt-out fixtures by workflow">
+      <figcaption>Agent time includes tool waits. The installer chart shows opt-out fixtures for the workflows that produced a patch.</figcaption>
+    </figure>
+    <p>Hosted MAI preserved 15 of 18 installer opt-out fixtures and passed the isolated account link, status, and unlink actions. Direct PAM configuration still rewrote four fixture files, and the Nix opt-out failed to disable integration. Solo MAI documented an existing setting and added a test assertion. It left the CLI unchanged and failed all 18 opt-out fixtures.</p>
+    <p>The hybrid MAI patch called a method missing from the locked dependency. Hybrid Flint gated PAM and NSS paths, but its new PAM test dependency was missing from <code>Cargo.lock</code>, its NSS package hook still touched a fixture, and the Nix module read the option at the wrong level. Solo Flint produced no source edits across the initial tooling failure, restricted recovery, and follow-up. During recovery it repeated the same search 90 times.</p>
+
+    <h2>What the earlier repairs cost in time and review</h2>
+    <p>In the assisted round, the three workflows that produced a patch passed all 33 installer fixtures and both Nix modes after repairs. The test suites differed by patch, and the final local MAI attempt built on earlier work. I supplied diagnostics and gave one incorrect Nix configuration path that added an iteration. Fusion used hosted MAI Code 2 Flash during generation and GPT-6 Luna during repair. The hybrid parent used GPT-6 Luna with local MAI Code 1.1 Flash workers.</p>
+    <div class="article-table" role="region" aria-label="Assisted repair results. Scroll horizontally if needed." tabindex="0">
+      <table>
+        <caption>Earlier round with assisted repairs</caption>
+        <thead>
+          <tr><th scope="col">Workflow</th><th scope="col">Initial</th><th scope="col">Repair</th><th scope="col">Total</th><th scope="col">Final patch</th><th scope="col">Passing Rust / CLI checks</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Fusion Standard</th><td>8m 29.9s</td><td>16m 51.4s</td><td>25m 21.4s</td><td>+520/−25</td><td>82 / 2</td></tr>
+          <tr><th scope="row">Local MAI</th><td>18m 0.6s</td><td>107m 36.0s</td><td>125m 36.6s</td><td>+427/−51</td><td>79 / 6</td></tr>
+          <tr><th scope="row">Hosted parent + local MAI</th><td>27m 55.6s</td><td>20m 38.4s</td><td>48m 34.0s</td><td>+1,006/−17</td><td>88 / 7</td></tr>
+          <tr><th scope="row">Local Flint baseline</th><td>60m 17.9s</td><td>None</td><td>Incomplete</td><td>No changes</td><td>None</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Fusion’s finished patch added 271 Rust lines, compared with 162 for local MAI and 805 for hybrid MAI. These are physical lines and include tests and comments. Local MAI’s smaller patch relied on file permissions to guard mode changes and had a configuration-parse path that could log an error and return success. Those were review findings beyond the executed CLI fixtures.</p>
+
+    <h2>What the routes and tokens showed</h2>
+    <p>I used resolved model and route information from <a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/opentelemetry-reference">GitHub Copilot’s OpenTelemetry export</a> to check where inference ran. I counted loopback compaction separately and left unresolved calls unattributed.</p>
+    <ul>
+      <li><strong>Local MAI</strong> recorded 97 resolved local calls and one compaction inferred local from loopback. Solo Flint recorded 250 resolved local calls, one unresolved abort, and 70 errors in 261 tool calls. Its median resolved inference span was about 1.25 seconds, yet it spent 19 minutes without producing a patch.</li>
+      <li><strong>Hybrid MAI</strong> recorded 62 hosted calls and 20 local reader calls. The worker used 19 tools against a requested maximum of 12. It stayed within the 500-word response budget, and no local editor ran.</li>
+      <li><strong>Hybrid Flint</strong> recorded 80 hosted calls, 11 local reader calls, and 58 local editor calls. Four Rust configuration edits and the new XML definition survived in the patch. Both workers exceeded their requested 12-call tool budgets. The parent explicitly selected the local worker models and could receive their results.</li>
+      <li><strong>Assisted repairs</strong> resolved 89 hosted calls for Fusion and 82 hosted plus 26 local calls for hybrid MAI. Solo MAI recorded 471 resolved local calls, six inferred local compactions, and nine unresolved calls.</li>
+    </ul>
+    <p>At <a href="https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing">published token rates</a>, the attributable hosted usage in the fresh runs came to $0.090–$0.113 for Fusion, $0.061–$0.075 for hybrid MAI, and $0.056–$0.067 for hybrid Flint. Hybrid Flint made more hosted calls but had a lower estimate, because input volume, cache reuse, and output all affect price. In the earlier repair phase, the priced hosted spans came to about $0.165 for Fusion and $0.168 for hybrid MAI. The estimates exclude unpriced calls, subscriptions, hardware, and energy. Actual charges depend on the account and plan.</p>
+    <p><a href="assets/fresh-route-summary.json">Fresh-run aggregate telemetry</a> · <a href="assets/comparison-data.json">Assisted-run aggregate telemetry and validation data</a></p>
+
+    <h2>How to try the same setup</h2>
+    <ol>
+      <li>Install the GPU driver and CUDA build of llama.cpp for your machine. The <a href="https://docs.github.com/en/copilot/how-tos/github-copilot-app/add-llm-models">official model setup</a> covers <code>LLAMACPP_SERVER_PATH</code> and managed downloads through Settings → Model providers → Windows ML. Check model availability and requirements for your account. The guide lists 96 GB of available combined memory and 60 GB of disk for MAI, and 48 GB and 23 GB for Flint.</li>
+      <li>Pick a downloaded model directly for a local-only run. Use Fusion Standard with automatic local routing disabled for a hosted comparison, and check the resolved route. GitHub also documents enabling automatic routing if you want to test Fusion’s own local selection.</li>
+      <li>To test explicit delegation, use the <a href="https://github.com/bash-bandicoot/copilot-hybrid-agents">agent recipes</a> in a disposable Git checkout. Start a new app session with the hosted coordinator and verify a small reader assignment reaches the exact local model. Use a local editor for a small change the parent can test. The recipes use native custom agents, and tool budgets in their instructions remain advisory.</li>
+    </ol>
+    <p>The Himmelblau source and agent recipes are public. The app, managed model packages, and hosted service have their own distribution and access terms. Ollama is another provider option for compatible user-supplied models. I used the app’s managed downloads and llama.cpp for this benchmark. A local checkout works for the experiment, including a project you keep off GitHub.</p>
+
+    <h2>Which code I took forward</h2>
+    <p>For this feature I chose repaired Fusion as the starting point and reviewed it before taking it upstream. It had the shortest measured path to the bounded acceptance checks and a smaller finished patch than hybrid MAI. The hybrid runs show where I would use local workers again, especially for targeted inspection and mechanical edits. I would still judge the result on whether it builds and whether it preserves login behavior. <a href="https://github.com/himmelblau-idm/himmelblau/pull/2087">Follow the Himmelblau change in PR #2087</a>.</p>
     <section class="post-feedback" aria-labelledby="feedback-heading" data-post-feedback data-giscus="on">
       <h2 id="feedback-heading">Comments and reactions</h2>
       <p>Sign in with GitHub to comment or give this post a thumbs-up.

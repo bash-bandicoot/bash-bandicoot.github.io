@@ -4,7 +4,7 @@ This static site is served by GitHub Pages. Blog posts use GitHub Discussions fo
 
 ## Add feedback to a new article
 
-Copy the feedback section, head policy, stylesheet, and `feedback.js` tag from either existing article. Give the new page a permanent `.html` pathname and set `giscus:backlink` to its canonical URL. Use the general discussions link until a discussion exists.
+Copy the feedback section, head policy, stylesheet, and `feedback.js` tag from the benchmark article. Give the new page a permanent `.html` pathname and set `giscus:backlink` to its canonical URL. Use the general discussions link until a discussion exists.
 
 ```html
 <section class="post-feedback" aria-labelledby="feedback-heading" data-post-feedback data-giscus="on">

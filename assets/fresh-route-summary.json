@@ -4,7 +4,7 @@
   "token_list_price_source": "https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing",
   "cases": [
     {
-      "case": "Hosted MAI via Auto",
+      "case": "Hosted MAI via Fusion Standard",
       "agent_roots": 1,
       "model_calls": 107,
       "inference_errors": 0,
