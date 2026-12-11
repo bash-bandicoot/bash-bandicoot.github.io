@@ -13,3 +13,6 @@
 @media print {
   .post-feedback { display: none; }
 }
+
+.setup-table table { min-width: 0; }
+.setup-table th[scope="row"] { width: 34%; }

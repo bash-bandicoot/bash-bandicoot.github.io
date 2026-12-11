@@ -33,7 +33,7 @@
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Local, hosted, and hybrid coding on one Linux task","author":{"@type":"Person","name":"Kirill Kogan"},"datePublished":"2026-12-03","url":"https://bash-bandicoot.github.io/local-model-rerun.html","inLanguage":"en","dateModified":"2026-12-11"}</script>
 
-  <link rel="stylesheet" href="assets/article.css?v=0e4fa8b4f856">
+  <link rel="stylesheet" href="assets/article.css?v=b882a9e2fecb">
   <script src="assets/feedback.js?v=8c73da69f47b" integrity="sha256-jHPaafR7qDK8UB9SAvceoIt6ql4pJ4pkGkCbgK3FCkE=" defer></script>
 
 </head>
@@ -103,8 +103,25 @@
     <p>I wanted to see how much of a real coding task I could keep on my laptop. I used <a href="https://github.com/github/app/releases/tag/v1.5.0">GitHub Copilot app 1.5.0</a> with my personal GitHub account and a public checkout of <a href="https://github.com/himmelblau-idm/himmelblau">Himmelblau</a>, a Linux identity project. I asked for an opt-in CLI workflow that lets users keep their local Linux login through PAM and NSS while using Himmelblau’s Entra enrollment and broker SSO. The work touched Rust, shell packaging hooks, Nix settings, Python generators, and generated documentation.</p>
     <p>Fusion Standard produced the strongest fresh patch and the fastest result that passed my bounded checks after repair. A hosted coordinator did delegate work to both local models, but the hybrid patches needed additional work to build. <a href="https://github.com/himmelblau-idm/himmelblau/pull/2087">Himmelblau PR #2087</a> is the upstream contribution that grew out of the experiment.</p>
 
-    <h2>Test machine and methodology</h2>
-    <p>I ran the coding workflows on an <a href="https://www.asus.com/laptops/for-creators/proart/proart-p14-h7407/techspec/">ASUS ProArt P14 (H7407BA)</a> with an NVIDIA RTX Spark N1X, an integrated 6,144-core NVIDIA Blackwell RTX GPU, and 128 GiB of unified memory. The host ran Windows 11 Enterprise 26H1 ARM64 (build 28000.3501) with NVIDIA driver <strong>616.62</strong>. Local inference used llama.cpp b11803 with GPU offload. I validated the resulting Linux patches in Ubuntu 24.04.5 ARM64 under WSL with Rust 1.100.1.</p>
+    <h2>Test setup</h2>
+    <div class="article-table setup-table">
+      <table aria-label="Benchmark hardware and software">
+        <thead><tr><th scope="col">Component</th><th scope="col">Configuration</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Laptop</th><td><a href="https://www.asus.com/laptops/for-creators/proart/proart-p14-h7407/techspec/">ASUS ProArt P14 (H7407BA)</a></td></tr>
+          <tr><th scope="row">Processor</th><td>NVIDIA RTX Spark N1X, 20 ARM CPU cores</td></tr>
+          <tr><th scope="row">GPU</th><td>Integrated NVIDIA Blackwell RTX GPU, 6,144 CUDA cores</td></tr>
+          <tr><th scope="row">Unified memory</th><td>128 GiB installed. Windows reported about 64 GiB OS-visible, with 63,936 MiB allocated to the GPU.</td></tr>
+          <tr><th scope="row">Host OS</th><td>Windows 11 Enterprise 26H1 ARM64 (build 28000.3501)</td></tr>
+          <tr><th scope="row">GPU driver</th><td>NVIDIA 616.62</td></tr>
+          <tr><th scope="row">Coding client</th><td><a href="https://github.com/github/app/releases/tag/v1.5.0">GitHub Copilot app 1.5.0</a></td></tr>
+          <tr><th scope="row">Local inference</th><td>llama.cpp b11803, GPU offload</td></tr>
+          <tr><th scope="row">Linux validation</th><td>Ubuntu 24.04.5 ARM64 under WSL, Rust 1.100.1</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Methodology</h2>
     <p>In the first round I saved each initial patch, ran independent checks, and gave the agents feedback for repairs. The checks evolved as I found more behavior to cover. For the five-workflow rerun, each agent started with the same task and a fresh checkout at <a href="https://github.com/himmelblau-idm/himmelblau/tree/ec8942de0c2d3a3f77508615eede8481215972ce"><code>ec8942de0c2d</code></a>. I froze each patch before validation and made no feature-code edits. A shared compatibility adapter for the historical checkout is excluded from the line counts. Flint’s tool correction and later recovery attempts are included in its elapsed time.</p>
     <p>I checked locked builds, focused Rust tests, compiled CLI behavior, package hooks, both Nix modes, and generated files as applicable. Installer fixtures checked whether disabling integration preserved the existing login files. Agent times include tool waits and exclude independent validation and operator gaps. The hosted control and hybrid MAI ran concurrently for part of the measurement. The benchmark checked patch behavior in fixtures. Live device enrollment, MFA, browser SSO, and migration were outside its scope.</p>
 
@@ -148,16 +165,28 @@
         </tbody>
       </table>
     </div>
+    <figure class="article-plot" tabindex="0" aria-label="Assisted repair timing chart. Scroll horizontally if needed.">
+      <img src="assets/workflow-time.svg" alt="Initial generation and assisted repair totaled 25.4 minutes for Fusion, 125.6 for local MAI, and 48.6 for hybrid MAI." width="864" height="374" loading="lazy" decoding="async">
+      <figcaption>Agent time for the earlier workflows that produced a patch, split into initial generation and assisted repair.</figcaption>
+    </figure>
     <p>Fusion’s finished patch added 271 Rust lines, compared with 162 for local MAI and 805 for hybrid MAI. These are physical lines and include tests and comments. Local MAI’s smaller patch relied on file permissions to guard mode changes and had a configuration-parse path that could log an error and return success. Those were review findings beyond the executed CLI fixtures.</p>
 
     <h2>What the routes and tokens showed</h2>
     <p>I used resolved model and route information from <a href="https://docs.github.com/en/copilot/reference/enterprise-administrators/opentelemetry-reference">GitHub Copilot’s OpenTelemetry export</a> to check where inference ran. I counted loopback compaction separately and left unresolved calls unattributed.</p>
+    <figure class="article-plot" tabindex="0" aria-label="Fresh model routing chart. Scroll horizontally if needed.">
+      <img src="assets/fresh-inference-routes.png" alt="Hybrid MAI used 62 hosted calls and 20 local reader calls. Hybrid Flint used 80 hosted, 11 local reader, and 58 local editor calls." width="1267" height="583" loading="lazy" decoding="async">
+      <figcaption>Five fresh workflows. Reader and editor calls are resolved local inference. The solo MAI compaction and Flint abort remain inferred and unresolved, respectively.</figcaption>
+    </figure>
     <ul>
       <li><strong>Local MAI</strong> recorded 97 resolved local calls and one compaction inferred local from loopback. Solo Flint recorded 250 resolved local calls, one unresolved abort, and 70 errors in 261 tool calls. Its median resolved inference span was about 1.25 seconds, yet it spent 19 minutes without producing a patch.</li>
       <li><strong>Hybrid MAI</strong> recorded 62 hosted calls and 20 local reader calls. The worker used 19 tools against a requested maximum of 12. It stayed within the 500-word response budget, and no local editor ran.</li>
       <li><strong>Hybrid Flint</strong> recorded 80 hosted calls, 11 local reader calls, and 58 local editor calls. Four Rust configuration edits and the new XML definition survived in the patch. Both workers exceeded their requested 12-call tool budgets. The parent explicitly selected the local worker models and could receive their results.</li>
       <li><strong>Assisted repairs</strong> resolved 89 hosted calls for Fusion and 82 hosted plus 26 local calls for hybrid MAI. Solo MAI recorded 471 resolved local calls, six inferred local compactions, and nine unresolved calls.</li>
     </ul>
+    <figure class="article-plot" tabindex="0" aria-label="Estimated hosted token cost chart. Scroll horizontally if needed.">
+      <img src="assets/fresh-hosted-cost.png" alt="Fusion Standard ranged from 9.0 to 11.3 cents, hybrid MAI from 6.1 to 7.5 cents, and hybrid Flint from 5.6 to 6.7 cents." width="1267" height="424" loading="lazy" decoding="async">
+      <figcaption>Estimated hosted token usage for the fresh runs with resolved hosted calls. The solo local runs had no resolved hosted calls.</figcaption>
+    </figure>
     <p>At <a href="https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing">published token rates</a>, the attributable hosted usage in the fresh runs came to $0.090–$0.113 for Fusion, $0.061–$0.075 for hybrid MAI, and $0.056–$0.067 for hybrid Flint. Hybrid Flint made more hosted calls but had a lower estimate, because input volume, cache reuse, and output all affect price. In the earlier repair phase, the priced hosted spans came to about $0.165 for Fusion and $0.168 for hybrid MAI. The estimates exclude unpriced calls, subscriptions, hardware, and energy. Actual charges depend on the account and plan.</p>
     <p><a href="assets/fresh-route-summary.json">Fresh-run aggregate telemetry</a> · <a href="assets/comparison-data.json">Assisted-run aggregate telemetry and validation data</a></p>
 
