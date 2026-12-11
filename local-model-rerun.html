@@ -149,6 +149,15 @@
     <p>Hosted MAI preserved 15 of 18 installer opt-out fixtures and passed the isolated account link, status, and unlink actions. Direct PAM configuration still rewrote four fixture files, and the Nix opt-out failed to disable integration. Solo MAI documented an existing setting and added a test assertion. It left the CLI unchanged and failed all 18 opt-out fixtures.</p>
     <p>The hybrid MAI patch called a method missing from the locked dependency. Hybrid Flint gated PAM and NSS paths, but its new PAM test dependency was missing from <code>Cargo.lock</code>, its NSS package hook still touched a fixture, and the Nix module read the option at the wrong level. Solo Flint produced no source edits across the initial tooling failure, restricted recovery, and follow-up. During recovery it repeated the same search 90 times.</p>
 
+    <h2 id="hybrid-recipes">Why I wrote the hybrid agent recipes</h2>
+    <p>I wanted to decide which parts of this task could run on my laptop and verify that they did. On a Linux identity project, a mistaken PAM or NSS change can break sign-in. I wanted the hosted model to own the design, integration, and checks while giving the local model jobs with clear inputs and outputs. The recipes let me reuse that division of work across models and runs. They are three repository-scoped Markdown profiles that run inside the native GitHub Copilot app. <a href="https://github.com/bash-bandicoot/copilot-hybrid-agents">Agent recipes</a></p>
+    <ol>
+      <li><strong>The hosted coordinator</strong> scopes each assignment, names the files and expected result, reviews returned findings and diffs, and runs the build and tests.</li>
+      <li><strong>The local reader</strong> searches and reads the named files without editing. For example, it can trace where the package hooks touch login configuration and return the relevant paths for the parent to check.</li>
+      <li><strong>The local editor</strong> gets one approved change across up to three named files. In the Flint run it made configuration edits that survived in the patch. The coordinator still had to check their behavior across Rust, packaging, and Nix.</li>
+    </ol>
+    <p>For the recorded runs I explicitly supplied the local model ID when dispatching each worker, then checked the resolved inference route. The current recipe asks Copilot to select the model from the custom-agent profile and verify the selection source as well as the resolved route. The published revision has fixture checks for that setup. The hosted parent can receive the worker’s findings, and both Flint workers exceeded the requested tool-call budgets. I use the profiles to delegate and review work, with executable checks deciding whether the patch is ready. <a href="https://github.com/bash-bandicoot/copilot-hybrid-agents/blob/main/docs/validation.md#later-source-profile-observations">Recipe validation notes</a></p>
+
     <h2>What the earlier repairs cost in time and review</h2>
     <p>In the assisted round, the three workflows that produced a patch passed all 33 installer fixtures and both Nix modes after repairs. The test suites differed by patch, and the final local MAI attempt built on earlier work. I supplied diagnostics and gave one incorrect Nix configuration path that added an iteration. Fusion used hosted MAI Code 2 Flash during generation and GPT-6 Luna during repair. The hybrid parent used GPT-6 Luna with local MAI Code 1.1 Flash workers.</p>
     <div class="article-table" role="region" aria-label="Assisted repair results. Scroll horizontally if needed." tabindex="0">
@@ -183,18 +192,38 @@
       <li><strong>Hybrid Flint</strong> recorded 80 hosted calls, 11 local reader calls, and 58 local editor calls. Four Rust configuration edits and the new XML definition survived in the patch. Both workers exceeded their requested 12-call tool budgets. The parent explicitly selected the local worker models and could receive their results.</li>
       <li><strong>Assisted repairs</strong> resolved 89 hosted calls for Fusion and 82 hosted plus 26 local calls for hybrid MAI. Solo MAI recorded 471 resolved local calls, six inferred local compactions, and nine unresolved calls.</li>
     </ul>
+    <p><a href="assets/fresh-route-summary.json">Fresh-run aggregate telemetry</a> · <a href="assets/comparison-data.json">Assisted-run aggregate telemetry and validation data</a></p>
+
+    <h2 id="electricity-and-cost">What the runs cost with electricity</h2>
     <figure class="article-plot" tabindex="0" aria-label="Estimated hosted token cost chart. Scroll horizontally if needed.">
       <img src="assets/fresh-hosted-cost.png" alt="Fusion Standard ranged from 9.0 to 11.3 cents, hybrid MAI from 6.1 to 7.5 cents, and hybrid Flint from 5.6 to 6.7 cents." width="1267" height="424" loading="lazy" decoding="async">
       <figcaption>Estimated hosted token usage for the fresh runs with resolved hosted calls. The solo local runs had no resolved hosted calls.</figcaption>
     </figure>
-    <p>At <a href="https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing">published token rates</a>, the attributable hosted usage in the fresh runs came to $0.090–$0.113 for Fusion, $0.061–$0.075 for hybrid MAI, and $0.056–$0.067 for hybrid Flint. Hybrid Flint made more hosted calls but had a lower estimate, because input volume, cache reuse, and output all affect price. In the earlier repair phase, the priced hosted spans came to about $0.165 for Fusion and $0.168 for hybrid MAI. The estimates exclude unpriced calls, subscriptions, hardware, and energy. Actual charges depend on the account and plan.</p>
-    <p><a href="assets/fresh-route-summary.json">Fresh-run aggregate telemetry</a> · <a href="assets/comparison-data.json">Assisted-run aggregate telemetry and validation data</a></p>
+    <p>I used an assumed <strong>80 W average draw for the whole laptop</strong> and <strong>$0.20 per kWh</strong>. Multiplying 0.08 kW by each fresh run’s recorded agent hours gives its estimated laptop energy. The total adds that electricity estimate to attributable hosted token usage at list price. I ran the hosted control and hybrid MAI concurrently for part of the benchmark, so these per-run estimates shouldn’t be added together as a laptop energy bill. <a href="https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing">Published token rates</a></p>
+    <div class="article-table" role="region" aria-label="Fresh workflow cost estimates. Scroll horizontally if needed." tabindex="0">
+      <table>
+        <caption>Estimated cost per fresh run, in US dollars</caption>
+        <thead>
+          <tr><th scope="col">Workflow</th><th scope="col">Laptop energy and cost</th><th scope="col">Hosted token value</th><th scope="col">Estimated total</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Fusion Standard</th><td>22.0 Wh · $0.0044</td><td>$0.0901–$0.1128</td><td>$0.0945–$0.1172</td></tr>
+          <tr><th scope="row">Local MAI</th><td>20.4 Wh · $0.0041</td><td>None observed</td><td>$0.0041</td></tr>
+          <tr><th scope="row">Local Flint</th><td>25.5 Wh · $0.0051</td><td>None observed</td><td>$0.0051</td></tr>
+          <tr><th scope="row">Hybrid MAI</th><td>15.0 Wh · $0.0030</td><td>$0.0614–$0.0748</td><td>$0.0644–$0.0778</td></tr>
+          <tr><th scope="row">Hybrid Flint</th><td>21.2 Wh · $0.0042</td><td>$0.0558–$0.0671</td><td>$0.0600–$0.0713</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Hybrid Flint made 80 hosted calls to hybrid MAI’s 62 and still had the lower hosted subtotal. Input volume, cache reuse, and output affect the bill. Both hybrid totals were lower than the hosted control in this scenario, and both hybrid patches failed their locked builds. The cost of getting an equivalent working patch remains unknown.</p>
+    <p>In the earlier round, the same electricity assumptions put the original 18-minute solo MAI run at about 24 Wh ($0.00480) and the stopped 60-minute Flint attempt at 80.4 Wh ($0.01608). The subsequent repair-phase token subtotals were about $0.165 for Fusion and $0.168 for hybrid MAI, each with one unpriced span. Those figures cover separate windows.</p>
+    <p>I had no wall-power meter or billing records for these runs. The estimates cover agent time and priced hosted calls. Independent validation, unpriced calls, subscriptions, hardware, and data-center electricity are outside that scope.</p>
 
     <h2>How to try the same setup</h2>
     <ol>
       <li>Install the GPU driver and CUDA build of llama.cpp for your machine. The <a href="https://docs.github.com/en/copilot/how-tos/github-copilot-app/add-llm-models">official model setup</a> covers <code>LLAMACPP_SERVER_PATH</code> and managed downloads through Settings → Model providers → Windows ML. Check model availability and requirements for your account. The guide lists 96 GB of available combined memory and 60 GB of disk for MAI, and 48 GB and 23 GB for Flint.</li>
       <li>Pick a downloaded model directly for a local-only run. Use Fusion Standard with automatic local routing disabled for a hosted comparison, and check the resolved route. GitHub also documents enabling automatic routing if you want to test Fusion’s own local selection.</li>
-      <li>To test explicit delegation, use the <a href="https://github.com/bash-bandicoot/copilot-hybrid-agents">agent recipes</a> in a disposable Git checkout. Start a new app session with the hosted coordinator and verify a small reader assignment reaches the exact local model. Use a local editor for a small change the parent can test. The recipes use native custom agents, and tool budgets in their instructions remain advisory.</li>
+      <li>To test explicit delegation, install the three profiles in a disposable Git checkout. Start a new app session with the hosted coordinator and a small reader assignment. Confirm the local model ID and how Copilot selected it before trying an editor assignment. <a href="https://github.com/bash-bandicoot/copilot-hybrid-agents#readme">Installation and verification steps</a></li>
     </ol>
     <p>The Himmelblau source and agent recipes are public. The app, managed model packages, and hosted service have their own distribution and access terms. Ollama is another provider option for compatible user-supplied models. I used the app’s managed downloads and llama.cpp for this benchmark. A local checkout works for the experiment, including a project you keep off GitHub.</p>
 
