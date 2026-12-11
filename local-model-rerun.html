@@ -12,9 +12,10 @@
 
   <meta name="robots" content="index, follow">
 
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-56LKvwCxki3AZmc6aqsMCodrYKXcHyHklHd4jfOpEsk=' 'sha256-iIQk5zHoIFUs+lAlhqd9cDATS5Fa62JpJD8aPVNyoo4='; style-src 'self'; img-src 'self'; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-56LKvwCxki3AZmc6aqsMCodrYKXcHyHklHd4jfOpEsk=' 'sha256-iIQk5zHoIFUs+lAlhqd9cDATS5Fa62JpJD8aPVNyoo4=' 'sha256-jHPaafR7qDK8UB9SAvceoIt6ql4pJ4pkGkCbgK3FCkE=' https://giscus.app/client.js; style-src 'self' https://giscus.app/default.css; frame-src https://giscus.app; img-src 'self'; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 
   <link rel="canonical" href="https://bash-bandicoot.github.io/local-model-rerun.html">
+  <meta name="giscus:backlink" content="https://bash-bandicoot.github.io/local-model-rerun.html">
 
   <meta property="og:type" content="article">
 
@@ -32,7 +33,8 @@
 
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Five coding workflows on the same Linux task","author":{"@type":"Person","name":"Kirill Kogan"},"datePublished":"2026-12-03","url":"https://bash-bandicoot.github.io/local-model-rerun.html","inLanguage":"en"}</script>
 
-  <link rel="stylesheet" href="assets/article.css?v=656cd4b902c4">
+  <link rel="stylesheet" href="assets/article.css?v=0e4fa8b4f856">
+  <script src="assets/feedback.js?v=8c73da69f47b" integrity="sha256-jHPaafR7qDK8UB9SAvceoIt6ql4pJ4pkGkCbgK3FCkE=" defer></script>
 
 </head>
 
@@ -104,6 +106,8 @@
     <h2>How I ran it</h2>
     <p>I used the same substantive brief and a fresh checkout at <code>ec8942de0c2d3a3f77508615eede8481215972ce</code> for each workflow. Model settings and worker instructions varied. I set no elapsed cutoff and made no feature-code edits. During the first Flint execution I sent one tooling correction in the same interaction. I stopped it after the tool protocol continued failing and recorded the assisted recovery and follow-up separately. <a href="https://github.com/himmelblau-idm/himmelblau/tree/ec8942de0c2d3a3f77508615eede8481215972ce">Starting revision</a></p>
     <p>I froze each snapshot and checked available patches on Ubuntu 24.04.5 ARM64 in WSL with Rust 1.100.1. A shared adapter addressed compatibility with the historical base. It is excluded from patch size. I checked core builds, focused Rust suites, applicable CLI cases, installer behavior, Nix integration, and generated files. I used disposable fixtures for configuration and login files. Timings show agent work and tool waits. Some checks overlapped application activity.</p>
+    <h3>Test setup</h3>
+    <p>I ran the coding workflows on an ASUS ProArt P14 (H7407BA) with an NVIDIA RTX Spark N1X and integrated Blackwell RTX graphics. The host used Windows 11 Enterprise ARM64 26H1 (build 28000.3501) and NVIDIA driver 616.62. The Ubuntu WSL environment above was used for validation. <a href="https://www.asus.com/us/news/proart-rtxspark-buynow/">ASUS ProArt P14 specifications</a></p>
     <p>The app did not offer a named hosted MAI selection. With Fusion Standard selected and automatic local routing disabled, all 107 observed calls for that workflow resolved to hosted MAI Code 2 Flash. The local MAI run recorded 97 resolved on-device model calls and one compaction classified as local from its loopback route.</p>
     <div class="article-table" role="region" aria-label="Workflow results. Scroll horizontally if needed." tabindex="0">
       <table>
@@ -136,6 +140,14 @@
     <h2>Which code I would take forward</h2>
     <p>Hosted MAI via Fusion produced the strongest fresh patch. It built all six targets, passed 11 of 12 compiled CLI checks and preserved 15 of 18 opt-out installer fixtures. Its direct PAM configuration still rewrote four fixture files. The two hybrid patches both failed their locked builds, and neither solo local run implemented the feature. Across the earlier assisted phase, repaired Fusion was the best model-produced starting point for this feature. I kept the reviewed implementation on the upstream draft and added a focused follow-up for the PAM behavior and CLI diagnostics. That draft is the real contribution that came out of this experiment.</p>
     <p>These checks cover build and fixture behavior for the exact patches. Live enrollment, account ownership, migration from a configured machine, MFA, and browser SSO were outside the test scope.</p>
+    <section class="post-feedback" aria-labelledby="feedback-heading" data-post-feedback data-giscus="on">
+      <h2 id="feedback-heading">Comments and reactions</h2>
+      <p>Sign in with GitHub to comment or give this post a thumbs-up.
+        <a data-discussion-link href="https://github.com/bash-bandicoot/bash-bandicoot.github.io/discussions/4">Open discussion on GitHub</a>
+        <span data-like-count role="status" hidden></span>
+      </p>
+      <div class="giscus"></div>
+    </section>
   </article>
 </main>
 
