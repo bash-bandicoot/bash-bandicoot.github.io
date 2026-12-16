@@ -1,0 +1,174 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description" content="I looked for a small tool to watch my ServiceNow queue, found a few old ones, and wrote an open-source browser extension for it.">
+
+  <meta name="robots" content="index, follow">
+
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-09nZStQSiMiD3+YSIz5Iek6KQqp6Whm1VOzDQl0I/uk=' 'sha256-iIQk5zHoIFUs+lAlhqd9cDATS5Fa62JpJD8aPVNyoo4=' 'sha256-jHPaafR7qDK8UB9SAvceoIt6ql4pJ4pkGkCbgK3FCkE=' https://giscus.app/client.js; style-src 'self' https://giscus.app/default.css; frame-src https://giscus.app; img-src 'self'; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+
+  <link rel="canonical" href="https://bash-bandicoot.github.io/servicenow-ticket-tracker.html">
+  <meta name="giscus:backlink" content="https://bash-bandicoot.github.io/servicenow-ticket-tracker.html">
+
+  <meta property="og:type" content="article">
+
+  <meta property="og:title" content="A toolbar badge for my ServiceNow tickets — Kirill Kogan">
+
+  <meta property="og:description" content="I looked for a small tool to watch my ServiceNow queue, found a few old ones, and wrote an open-source browser extension for it.">
+
+  <meta property="og:url" content="https://bash-bandicoot.github.io/servicenow-ticket-tracker.html">
+
+  <title>A toolbar badge for my ServiceNow tickets — Kirill Kogan</title>
+
+  <script src="assets/theme.js?v=888424e731e8" integrity="sha256-iIQk5zHoIFUs+lAlhqd9cDATS5Fa62JpJD8aPVNyoo4="></script>
+
+  <link rel="stylesheet" href="assets/site.css?v=248249adb302">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"A toolbar badge for my ServiceNow tickets","author":{"@type":"Person","name":"Kirill Kogan"},"datePublished":"2026-12-16","url":"https://bash-bandicoot.github.io/servicenow-ticket-tracker.html","inLanguage":"en"}</script>
+
+  <link rel="stylesheet" href="assets/article.css?v=b882a9e2fecb">
+  <script src="assets/feedback.js?v=8c73da69f47b" integrity="sha256-jHPaafR7qDK8UB9SAvceoIt6ql4pJ4pkGkCbgK3FCkE=" defer></script>
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode" hidden><span class="theme-icon" aria-hidden="true"></span></button>
+
+  <div class="page site-layout">
+
+    <aside class="sidebar" aria-label="About Kirill Kogan">
+
+      <a class="avatar-link" href="https://github.com/bash-bandicoot" rel="me"><img class="avatar" src="assets/avatar.jpg" width="128" height="128" alt="GitHub avatar for Kirill Kogan" decoding="async"></a>
+
+      <section id="about" class="sidebar-about" aria-labelledby="author-name" tabindex="-1">
+
+        <p class="author-name" id="author-name">Kirill Kogan</p>
+
+        <a class="author-handle" href="https://github.com/bash-bandicoot" rel="me">bash-bandicoot</a>
+
+        <p class="bio">Linux, identity, developer tools, and local AI. I care about clear explanations and behavior I can verify.</p>
+
+      </section>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+
+        <a href="index.html">Home</a>
+
+        <a href="index.html#about">About</a>
+
+
+      </nav>
+
+      <section class="sidebar-project" aria-labelledby="project-heading">
+
+        <h2 id="project-heading">Projects</h2>
+
+        <div class="project-item">
+
+          <a href="https://github.com/himmelblau-idm/himmelblau">Himmelblau</a>
+
+          <p>A Linux identity project I work with.</p>
+
+        </div>
+
+        <div class="project-item">
+
+          <a href="https://github.com/bash-bandicoot/copilot-hybrid-agents">GitHub Copilot agent recipes</a>
+
+          <p>Native agents, local workers, and measured limits.</p>
+
+        </div>
+
+      </section>
+
+    </aside>
+
+    <main id="main" class="main-column">
+  <article class="comparison-article">
+    <header>
+      <h1>A toolbar badge for my ServiceNow tickets</h1>
+      <p class="post-meta"><time datetime="2026-12-16">December 16, 2026</time><span aria-hidden="true"> · </span><span>Open source</span></p>
+      <p class="article-deck">I looked for a small tool to watch my ServiceNow queue, found a few old ones, and wrote my own.</p>
+    </header>
+    <p>I wanted a simple way to see my ServiceNow tickets without keeping the site open in a tab: a number on the browser toolbar for what is assigned to me or waiting on me, and a short list behind it. ServiceNow has <a href="https://www.servicenow.com/docs/r/zurich/mobile/mobile-notifications.html">mobile apps with push notifications</a>, but I wanted the count in front of me while I work in the browser. I expected someone had built this already, so I looked first. The result is an extension for Chrome and Firefox, MIT licensed, in <a href="https://github.com/bash-bandicoot/servicenow-ticket-tracker">servicenow-ticket-tracker</a>.</p>
+    <h2>What I found when I looked</h2>
+    <p>Before writing anything I searched the Chrome Web Store, Firefox Add-ons and GitHub. I skipped paid products and anything an administrator has to install, so this is only the free tools a search turns up. There are more of them than I expected, so “nothing exists” would be wrong. None of them was something I wanted to use, though. Here is what I found, as each one describes itself.</p>
+    <div class="article-table" role="region" aria-label="Existing ServiceNow tracker tools. Scroll horizontally if needed." tabindex="0">
+      <table>
+        <caption>Free ServiceNow tracking tools I found</caption>
+        <thead>
+          <tr><th scope="col">Tool</th><th scope="col">Where</th><th scope="col">What its page says</th><th scope="col">Last update</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">AgileSNOW Extension</th><td><a href="https://addons.mozilla.org/en-US/firefox/addon/agilesnow-extension">Firefox Add-ons</a></td><td>Adds features to ServiceNow: a dashboard of incident, change, request and problem queues with counts of assigned tickets, highlighting of team activity, and buttons such as unassign and a work-in-progress note. It says it was tailored on a specific instance and may not work on others.</td><td>Version 0.8, September 29, 2020</td></tr>
+          <tr><th scope="row">Servicenow Audio Alerts</th><td><a href="https://addons.mozilla.org/en-US/firefox/addon/servicenow-audio-alerts/">Firefox Add-ons</a>, <a href="https://github.com/sekarpdkt/servicenow-audio-alert-chrome-extension">GitHub</a></td><td>Alerts when a monitored queue grows. You paste the URL of a ServiceNow list or report for each queue (its README describes two), and it shows the count on the icon with a notification or a sound.</td><td>Add-on 0.0.3, April 22, 2020. Repository last pushed August 2, 2020</td></tr>
+          <tr><th scope="row"><a href="https://chromewebstore.google.com/detail/servicenow-alert/ncbgojnlohcebjffaaifegijljdidcfh">ServiceNow Alert</a> and <a href="https://chromewebstore.google.com/detail/sn-ticket-manager/ipcpgbcmopflibdblmijhmbolfghhbnj">SN Ticket Manager</a></th><td>Chrome Web Store</td><td>I could not open these store pages. Search results describe a queue count on the icon for the first and a backlog check with an update badge for the second.</td><td>Unknown</td></tr>
+          <tr><th scope="row"><a href="https://github.com/ernestgwilsonii/snce">snce</a></th><td>GitHub</td><td>“A basic Chrome Extension starting point for ServiceNow Incidents.”</td><td>Last pushed June 10, 2024</td></tr>
+          <tr><th scope="row"><a href="https://github.com/kirankunigiri/servicenow-palette">ServiceNow Palette</a></th><td>GitHub</td><td>Search, tab management and keyboard shortcuts inside ServiceNow. It is not a ticket tracker.</td><td>Last pushed August 13, 2021</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2>Why none of them fit</h2>
+    <p>I had six needs, and each tool I could read about misses at least one. This is my reading of their descriptions, not a test: I did not run the older ones against a current instance.</p>
+    <div class="article-table" role="region" aria-label="What I needed and what the tools offer. Scroll horizontally if needed." tabindex="0">
+      <table>
+        <caption>My six needs against what those tools say</caption>
+        <thead>
+          <tr><th scope="col">What I needed</th><th scope="col">What the tools say</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">The tickets, not only a number</th><td>Servicenow Audio Alerts shows a count for each list URL and sounds an alert when it rises. It does not list the tickets. snce describes itself as a starting point for incidents, and ServiceNow Palette is search and shortcuts.</td></tr>
+          <tr><th scope="row">Every ticket type I handle, plus approvals</th><td>AgileSNOW names incident, change, request and problem queues. Its listing does not mention catalog tasks, change tasks or approvals.</td></tr>
+          <tr><th scope="row">Any instance, with no fitting</th><td>AgileSNOW says it was tailored on a specific instance, may not work on others, and asks you to confirm your instance after you sign in.</td></tr>
+          <tr><th scope="row">Little setup</th><td>Servicenow Audio Alerts needs a filtered list built in ServiceNow for each queue, with its URL pasted into the settings. AgileSNOW says some features need settings, for example highlighting group notes.</td></tr>
+          <tr><th scope="row">Acting on a ticket from the toolbar popup</th><td>AgileSNOW’s listing describes an unassign button and a work-in-progress note. I did not find posting a comment, assigning a ticket to yourself or approving a request in any description I could read.</td></tr>
+          <tr><th scope="row">Still maintained</th><td>Both Firefox add-ons were last updated in 2020. I could not check the two Chrome Web Store listings.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>AgileSNOW comes closest, and if it works on your instance it may be all you need. These gaps are my reasons for writing my own, not a review of those tools. ServiceNow’s mobile apps notify on a phone, and I wanted the list in the browser I already have open, so I did not look further into them. I may well have missed something. If you know of a maintained tool that does this, please open an issue on the repository.</p>
+    <h2>What it does</h2>
+    <p>The toolbar badge counts the tickets assigned to me and the approvals waiting on me, and turns red when an assigned ticket has breached its SLA. The popup has five tabs: Assigned to me, Group queue, Raised by me, Needs reply and Approvals. Needs reply lists tickets I raised that wait on me: Awaiting Caller, Awaiting User Info, Pending Customer or a plain Pending, but not a ticket that waits on a vendor, a change or an approval. Each list is ordered by SLA breach, then SLA at risk, then ServiceNow priority, then last update, and only open tickets are shown.</p>
+    <figure class="article-plot" tabindex="0" aria-label="Popup screenshot. Scroll horizontally if needed."><img src="assets/ticket-tracker-assigned.png" alt="The Assigned to me tab in dark theme: type filters above a list of tickets with priority, SLA and last-comment tags" width="760" height="560"><figcaption>The Assigned to me tab. The tickets are made up, and the names are Looney Tunes characters used as a joke.</figcaption></figure>
+    <p>Clicking a ticket opens a detail view inside the popup with its fields, description and history. From there I can post a comment, add a work note, assign the ticket to myself, or approve or reject an approval. Every change waits for a confirm click and then re-reads the ticket, so the view shows what ServiceNow stored. A half-typed comment is kept as a draft for that ticket when the popup closes.</p>
+    <figure class="article-plot" tabindex="0" aria-label="Popup screenshot. Scroll horizontally if needed."><img src="assets/ticket-tracker-detail.png" alt="A ticket detail view in dark theme with fields, description, activity history and a comment box" width="760" height="560"><figcaption>The detail view with the comment box and the assign button.</figcaption></figure>
+    <h2>No tokens, no passwords</h2>
+    <p>The extension reuses the ServiceNow session already in the browser. ServiceNow rejects session-cookie API calls that lack the page’s CSRF token, called <code>g_ck</code>, so the extension reads it from an open ServiceNow tab and sends it as <code>X-UserToken</code>. All requests run in the extension’s background worker. An early version fetched from the popup page, and a 401 there made Chrome show its Basic-auth dialog. The extension talks only to the address you enter, with no analytics and no other server.</p>
+    <h2>A sign-in bug after the laptop slept</h2>
+    <p>After my laptop slept overnight, the popup said “Not signed in” even though I had signed in to ServiceNow again. The code chose the token badly. It took the first token any open ServiceNow tab reported and read the instance’s own page only when no tab reported one. A tab that is still open from before the session expired, or that sits on the logged-out page, still reports a token, and the server rejects it. While that tab stayed open, signing in elsewhere could not help.</p>
+    <p>I could not inspect the stale tab on my machine, so that explanation for my own case is an inference. I wrote a <a href="https://github.com/bash-bandicoot/servicenow-ticket-tracker/blob/main/test/auth.test.mjs">simulated server</a> where a session has exactly one valid token, and turned the cases into tests: a stale token listed before a valid one, a logged-out tab with a valid token available from the page, 20 parallel requests with a stale tab first, and a failure message that says what was tried.</p>
+    <p>The <a href="https://github.com/bash-bandicoot/servicenow-ticket-tracker/blob/main/snow.js">fix</a> tries every open ServiceNow tab, most recently used first, then the instance’s own page, and keeps the first token the server accepts. Parallel requests share one token search. A ServiceNow tab finishing a load while you are signed out triggers a retry, and the “Not signed in” message now ends with what was tried: tabs found, tokens rejected and whether the page gave a token. After the change my own session recovered. A later review pass found four more defects, each now covered by a regression test: a token cache shared between instances, a draft cleared for the wrong ticket when a post finished after I had opened another one, a malformed timestamp that could fail a whole poll, and a Needs reply rule that matched too many states.</p>
+    <h2>What I have tested</h2>
+    <p>I have used the lists, filters and sign-in recovery on a real instance. The write actions (comment, work note, assign, approve and reject) are covered only by simulated tests so far, so try them on a test ticket first. Filtering to open tickets relies on ServiceNow’s default state codes, so an instance that renumbers its states can show finished tickets or hide open ones. The codes live in <a href="https://github.com/bash-bandicoot/servicenow-ticket-tracker/blob/main/snow.js">one table in the source</a>.</p>
+    <p>I use it in Chrome, and it loads in Chromium 156 with no manifest warnings. The same folder loads in Firefox 140 or newer as a temporary add-on, which Firefox drops every time it quits, so you load it again after a restart. I tried Firefox 158 on Linux against a simulated server, not a real instance. I have not tried Edge. The extension is not in any browser store: clone the repository and load the folder, with Load unpacked in Chrome or Load Temporary Add-on in Firefox.</p>
+    <h2>Tests</h2>
+    <p>The tests live in the repository and run with <code>npm test</code>: <a href="https://github.com/bash-bandicoot/servicenow-ticket-tracker/blob/main/test/">28 tests</a>, no dependencies.</p>
+    <h2>Try it</h2>
+    <p>The <a href="https://github.com/bash-bandicoot/servicenow-ticket-tracker#readme">README</a> has the install steps and the permissions with the reason for each. Issues and pull requests are welcome. Please do not paste real ticket data, host names or tokens into issues; the text at the end of a “Not signed in” message is safe to share. This is an independent project, not affiliated with, endorsed by or sponsored by ServiceNow, Inc. “ServiceNow” is a trademark of ServiceNow, Inc.</p>
+      <section class="post-feedback" aria-labelledby="feedback-heading" data-post-feedback data-giscus="on">
+      <h2 id="feedback-heading">Comments and reactions</h2>
+      <p>Sign in with GitHub to comment or give this post a thumbs-up.
+        <a data-discussion-link href="https://github.com/bash-bandicoot/bash-bandicoot.github.io/discussions">Browse discussions on GitHub</a>
+        <span data-like-count role="status" hidden></span>
+      </p>
+      <div class="giscus"></div>
+    </section>
+  </article>
+</main>
+
+  </div>
+
+</body>
+
+</html>
+
