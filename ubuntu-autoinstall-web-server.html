@@ -164,15 +164,12 @@ autoinstall:
       <li><strong>Automated with autoinstall file</strong>, for people who have an <code>autoinstall.yaml</code> and want consistent, repeatable setups.</li>
       <li><strong>Automated with Landscape</strong>, for organizations that serve the autoinstall file through Landscape.</li>
     </ul>
-    <figure class="article-plot" tabindex="0" aria-label="Installer screenshot. Scroll horizontally if needed.">
-      <img src="assets/ubuntu-installer-type-of-installation.png" alt="The Ubuntu Desktop installer Type of installation screen with Interactive installation, Automated with autoinstall file, and Automated with Landscape" width="1000" height="723" loading="lazy" decoding="async">
-      <figcaption>The Type of installation screen. Screenshot from the <a href="https://github.com/canonical/ubuntu-desktop-documentation">Ubuntu Desktop documentation</a> by Canonical, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, resized.</figcaption>
-    </figure>
-    <p>Choose <strong>Automated with autoinstall file</strong>. The installer asks for the URL. Paste the URL of the stub and select <em>Validate</em>, then install. Paste the URL of the file itself, not of the folder that contains it. It suits people who are not Linux admins, because it needs no ISO editing: download Canonical’s ISO, write it to a USB stick, boot, paste one URL. The URL does not need a domain name or HTTPS: a plain <code>http://&lt;server-ip&gt;/path</code> works too, which is handy on a LAN or in a lab.</p>
+    <p>Choose <strong>Automated with autoinstall file</strong> (the 24.04 installer calls it <em>Automated installation</em>). The installer then shows a field for the URL, as in the screenshot below.</p>
     <figure class="article-plot" tabindex="0" aria-label="Installer screenshot. Scroll horizontally if needed.">
       <img src="assets/ubuntu-installer-autoinstall-url.png" alt="The Ubuntu Desktop installer with the automated option selected, an Enter the autoinstall.yaml URL field, and a Validate button" width="1000" height="720" loading="lazy" decoding="async">
-      <figcaption>The URL field and Validate button. This screenshot is from Ubuntu 24.04, where the option is labelled <em>Automated installation</em>. It was posted on Reddit by another user, cropped here.</figcaption>
+      <figcaption>The URL field and Validate button. This screenshot is from Ubuntu 24.04. It was posted on Reddit by another user, cropped here.</figcaption>
     </figure>
+    <p>Paste the URL of the stub and select <em>Validate</em>, then install. Paste the URL of the file itself, not of the folder that contains it. It suits people who are not Linux admins, because it needs no ISO editing: download Canonical’s ISO, write it to a USB stick, boot, paste one URL. The URL does not need a domain name or HTTPS: a plain <code>http://&lt;server-ip&gt;/path</code> works too, which is handy on a LAN or in a lab.</p>
 
     <h2>Where the server can live</h2>
     <p>The installer only needs to fetch files over HTTP or HTTPS. That leaves you free to pick the server for your situation:</p>
