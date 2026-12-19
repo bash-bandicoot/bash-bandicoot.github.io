@@ -1,0 +1,351 @@
+<!doctype html>
+
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description" content="How to point the Ubuntu installer at a web server for its config, so one git push changes every later install. The server can be on your LAN or behind a CDN.">
+
+  <meta name="robots" content="index, follow">
+
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-09nZStQSiMiD3+YSIz5Iek6KQqp6Whm1VOzDQl0I/uk=' 'sha256-iIQk5zHoIFUs+lAlhqd9cDATS5Fa62JpJD8aPVNyoo4=' 'sha256-jHPaafR7qDK8UB9SAvceoIt6ql4pJ4pkGkCbgK3FCkE=' https://giscus.app/client.js; style-src 'self' https://giscus.app/default.css; frame-src https://giscus.app; img-src 'self'; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+
+  <link rel="canonical" href="https://bash-bandicoot.github.io/ubuntu-autoinstall-web-server.html">
+  <meta name="giscus:backlink" content="https://bash-bandicoot.github.io/ubuntu-autoinstall-web-server.html">
+
+  <meta property="og:type" content="article">
+
+  <meta property="og:title" content="Autoinstall Ubuntu from a web server you can update — Kirill Kogan">
+
+  <meta property="og:description" content="How to point the Ubuntu installer at a web server for its config, so one git push changes every later install. The server can be on your LAN or behind a CDN.">
+
+  <meta property="og:url" content="https://bash-bandicoot.github.io/ubuntu-autoinstall-web-server.html">
+
+  <title>Autoinstall Ubuntu from a web server you can update — Kirill Kogan</title>
+
+  <script src="assets/theme.js?v=888424e731e8" integrity="sha256-iIQk5zHoIFUs+lAlhqd9cDATS5Fa62JpJD8aPVNyoo4="></script>
+
+  <link rel="stylesheet" href="assets/site.css?v=248249adb302">
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Autoinstall Ubuntu from a web server you can update","author":{"@type":"Person","name":"Kirill Kogan"},"datePublished":"2026-12-18","url":"https://bash-bandicoot.github.io/ubuntu-autoinstall-web-server.html","inLanguage":"en"}</script>
+
+  <link rel="stylesheet" href="assets/article.css?v=d9e64ce7e3c4">
+  <script src="assets/feedback.js?v=8c73da69f47b" integrity="sha256-jHPaafR7qDK8UB9SAvceoIt6ql4pJ4pkGkCbgK3FCkE=" defer></script>
+
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode" hidden><span class="theme-icon" aria-hidden="true"></span></button>
+
+  <div class="page site-layout">
+
+    <aside class="sidebar" aria-label="About Kirill Kogan">
+
+      <a class="avatar-link" href="https://github.com/bash-bandicoot" rel="me"><img class="avatar" src="assets/avatar.jpg" width="128" height="128" alt="GitHub avatar for Kirill Kogan" decoding="async"></a>
+
+      <section id="about" class="sidebar-about" aria-labelledby="author-name" tabindex="-1">
+
+        <p class="author-name" id="author-name">Kirill Kogan</p>
+
+        <a class="author-handle" href="https://github.com/bash-bandicoot" rel="me">bash-bandicoot</a>
+
+        <p class="bio">Linux, identity, developer tools, and local AI. I care about clear explanations and behavior I can verify.</p>
+
+      </section>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+
+        <a href="index.html">Home</a>
+
+        <a href="index.html#about">About</a>
+
+
+      </nav>
+
+      <section class="sidebar-project" aria-labelledby="project-heading">
+
+        <h2 id="project-heading">Projects</h2>
+
+        <div class="project-item">
+
+          <a href="https://github.com/himmelblau-idm/himmelblau">Himmelblau</a>
+
+          <p>A Linux identity project I work with.</p>
+
+        </div>
+
+        <div class="project-item">
+
+          <a href="https://github.com/bash-bandicoot/copilot-hybrid-agents">GitHub Copilot agent recipes</a>
+
+          <p>Native agents, local workers, and measured limits.</p>
+
+        </div>
+        <div class="project-item">
+          <a href="https://github.com/bash-bandicoot/servicenow-ticket-tracker">ServiceNow ticket tracker</a>
+          <p>A browser toolbar badge and popup for your ServiceNow tickets.</p>
+        </div>
+
+      </section>
+
+    </aside>
+
+    <main id="main" class="main-column">
+  <article class="comparison-article">
+    <header>
+      <h1>Autoinstall Ubuntu from a web server you can update</h1>
+      <p class="post-meta"><time datetime="2026-12-18">December 18, 2026</time><span aria-hidden="true"> · </span><span>Linux provisioning</span></p>
+      <p class="article-deck">Point the Ubuntu installer at a URL, keep the config in git, and change every future install with one push. The server can sit on your LAN or behind a CDN.</p>
+    </header>
+    <p>When the installer config lives on the ISO, every fix means a new ISO, a new USB stick and a round of “please reflash”. Moving the configuration to a web server avoids that. The installer only needs one URL, and everything else is fetched at install time. Changing a disk layout, a package list or a first-boot step is a commit, and the next machine that installs gets it.</p>
+    <p>The installer side of this is Canonical’s own method: autoinstall, fetched from a URL. Nothing here is a workaround. The part this post adds is where the config lives: on a web server you can update, so new installs pick up changes without a new ISO. Copying files to that server by hand is enough to start. For a team, a GitHub or GitLab pipeline can publish the config on every merge.</p>
+
+    <h2>The idea</h2>
+    <p>Ubuntu’s installer has a mode called <a href="https://ubuntu.com/server/docs/install/autoinstall">autoinstall</a>. You answer the installer’s questions ahead of time in a YAML file, and it runs without prompting. The file can come from a USB stick, but it can also come from a URL. Serving it from a URL is the documented, supported route. The step beyond the docs is to stop treating that URL as a place where you drop a file by hand, and treat it as a deployment target that a pipeline keeps current.</p>
+    <p>I split the work into three layers, from least to most often changed:</p>
+    <div class="article-table" role="region" aria-label="The three layers. Scroll horizontally if needed." tabindex="0">
+      <table>
+        <caption>What lives where</caption>
+        <thead><tr><th scope="col">Layer</th><th scope="col">Lives in</th><th scope="col">Changes</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">ISO and a URL</th><td>A stock Canonical Desktop ISO</td><td>When a new Ubuntu release arrives</td></tr>
+          <tr><th scope="row">Stub autoinstall file</th><td>The web server: identity, storage, two or three commands</td><td>Rarely</td></tr>
+          <tr><th scope="row">Scripts</th><td>The same web server: package install, first-boot setup</td><td>Often</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The stub is small on purpose. Its job is to download a script and run it. Because the scripts are fetched when the installer runs, a fix reaches the next install without touching the ISO or the stub.</p>
+
+    <h2>The stub</h2>
+    <p>Here is a trimmed version. The host name and account are placeholders, and the password is the hash of a throwaway string, because the account is locked at the end of provisioning.</p>
+<pre><code>#cloud-config
+autoinstall:
+  version: 1
+  identity:
+    hostname: ubuntu-imaging
+    username: imaging
+    realname: Imaging
+    password: "&lt;crypted hash of a throwaway password&gt;"
+  kernel:
+    flavor: hwe
+  storage:
+    layout:
+      name: lvm
+  late-commands:
+    - curtin in-target --target=/target -- mkdir -p /opt/provision
+    - curtin in-target --target=/target -- wget -q -P /opt/provision/ https://provision.example.com/scripts/bootstrap.sh
+    - curtin in-target --target=/target -- bash /opt/provision/bootstrap.sh
+  user-data:
+    disable_root: false
+    runcmd:
+      - [passwd, -l, imaging]
+      - [/opt/provision/firstboot.sh]
+  powerstate:
+    delay: "+5"
+    mode: reboot</code></pre>
+    <p>Two hooks do the work:</p>
+    <ul>
+      <li><code>late-commands</code> run after the system is copied to disk. <code>curtin in-target</code> runs inside the new system, so the bootstrap script installs packages and agents into the machine that will boot, not into the installer’s live environment.</li>
+      <li><code>user-data.runcmd</code> runs on the first boot, for things that need the installed system to be running.</li>
+    </ul>
+    <p>The <code>lvm</code> layout in the stub uses the whole disk and sets it up with LVM.</p>
+
+    <h2>Giving the installer the URL</h2>
+    <p><strong>The Desktop installer’s URL field.</strong> On a stock Ubuntu Desktop ISO, the installer asks <em>How would you like to install Ubuntu?</em> on its <em>Type of installation</em> screen (<a href="https://ubuntu.com/desktop/docs/en/latest/tutorial/install-ubuntu-desktop/">Canonical’s walkthrough</a> shows it). The choices are:</p>
+    <ul>
+      <li><strong>Interactive installation</strong>, the default, for guided step-by-step installs.</li>
+      <li><strong>Automated with autoinstall file</strong>, for people who have an <code>autoinstall.yaml</code> and want consistent, repeatable setups.</li>
+      <li><strong>Automated with Landscape</strong>, for organizations that serve the autoinstall file through Landscape.</li>
+    </ul>
+    <figure class="article-plot" tabindex="0" aria-label="Installer screenshot. Scroll horizontally if needed.">
+      <img src="assets/ubuntu-installer-type-of-installation.png" alt="The Ubuntu Desktop installer Type of installation screen with Interactive installation, Automated with autoinstall file, and Automated with Landscape" width="1000" height="723" loading="lazy" decoding="async">
+      <figcaption>The Type of installation screen. Screenshot from the <a href="https://github.com/canonical/ubuntu-desktop-documentation">Ubuntu Desktop documentation</a> by Canonical, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, resized.</figcaption>
+    </figure>
+    <p>Choose <strong>Automated with autoinstall file</strong>. The installer asks for the URL. Paste the URL of the stub and select <em>Validate</em>, then install. Paste the URL of the file itself, not of the folder that contains it. It suits people who are not Linux admins, because it needs no ISO editing: download Canonical’s ISO, write it to a USB stick, boot, paste one URL. The URL does not need a domain name or HTTPS: a plain <code>http://&lt;server-ip&gt;/path</code> works too, which is handy on a LAN or in a lab.</p>
+    <figure class="article-plot" tabindex="0" aria-label="Installer screenshot. Scroll horizontally if needed.">
+      <img src="assets/ubuntu-installer-autoinstall-url.png" alt="The Ubuntu Desktop installer with the automated option selected, an Enter the autoinstall.yaml URL field, and a Validate button" width="1000" height="720" loading="lazy" decoding="async">
+      <figcaption>The URL field and Validate button. This screenshot is from Ubuntu 24.04, where the option is labelled <em>Automated installation</em>. It was posted on Reddit by another user, cropped here.</figcaption>
+    </figure>
+
+    <h2>Where the server can live</h2>
+    <p>The installer only needs to fetch files over HTTP or HTTPS. That leaves you free to pick the server for your situation:</p>
+    <div class="article-table" role="region" aria-label="Where to host the config. Scroll horizontally if needed." tabindex="0">
+      <table>
+        <caption>Hosting options</caption>
+        <thead><tr><th scope="col">Option</th><th scope="col">Good for</th><th scope="col">Watch out for</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">A web server on your LAN (nginx, Caddy, <code>python3 -m http.server</code>)</th><td>A lab, a build room, or a site with a PXE server. No cloud account, no DNS name and no certificate: the installer can use <code>http://&lt;server-ip&gt;/...</code> directly.</td><td>Only machines that can reach it. Plain HTTP on a network you do not control means anyone on it can change what gets installed.</td></tr>
+          <tr><th scope="row">Object storage behind CloudFront</th><td>Machines anywhere, including home networks.</td><td>Cache lifetime. Invalidate the paths after each deploy, or use a short TTL for the scripts.</td></tr>
+          <tr><th scope="row">Another CDN (Akamai, Fastly, Cloudflare) or any static host</th><td>Same as above, when you already have the contract or want to avoid one cloud.</td><td>Same caching question. Check how purging works and how long it takes.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Nothing in the stub is specific to one of these. The URLs are the whole interface, so you can start on a laptop with <code>python3 -m http.server</code>, move to a LAN server, and later put a CDN in front, changing only the host name.</p>
+    <p>Three rules apply to all of them:</p>
+    <ul>
+      <li><strong>Use HTTPS when the network is not yours.</strong> The scripts run as root. The live installer trusts the public certificate authorities that Ubuntu ships.</li>
+      <li><strong>Treat everything on the server as public.</strong> A CDN URL can be fetched by anyone who has it. Keep secrets out of the YAML and the scripts. Use a throwaway bootstrap secret and rotate it after first boot.</li>
+      <li><strong>Make downloads retry.</strong> A flaky Wi-Fi link during install is common. Wrap downloads in a retry with backoff.</li>
+    </ul>
+
+    <h2>Updating it</h2>
+    <p>To start, you do not need a pipeline. Edit the files and copy them to the server:</p>
+<pre><code># Object storage behind a CDN
+aws s3 sync ./site/ "s3://$BUCKET/provisioning/" --exclude '.*'
+
+# A server you reach over SSH
+rsync -avz --exclude '.*' ./site/ user@provision.example.com:/var/www/provisioning/
+scp ./site/auto/ubuntu user@provision.example.com:/var/www/provisioning/auto/ubuntu</code></pre>
+    <p>If a CDN caches the files, also invalidate the changed paths, or use a short cache lifetime for them. Keep the files in git so every change has a history and can be reverted by copying the old version back.</p>
+    <h3>Advanced: publish from CI</h3>
+    <p>Once several people change the config, or you want every change checked and tested before it goes live, move the same copy step into a pipeline that runs on merge to the default branch. A pipeline needs three steps on every push:</p>
+    <ol>
+      <li><strong>Check.</strong> Run <a href="https://pre-commit.com/">pre-commit</a> with a YAML check, ShellCheck on the scripts, and a script that validates the autoinstall file against the installer’s JSON schema. The schema ships inside the installer, so keep a copy in the repository and refresh it when the ISO base changes.</li>
+      <li><strong>Publish.</strong> Copy the tree to the server. Two common ways are <code>aws s3 sync</code> to a bucket behind a CDN, and <code>rsync</code> over SSH to an origin server that a CDN fronts.</li>
+      <li><strong>Verify.</strong> Wait for the cache invalidation to finish, fetch the file back through the public URL, and compare it with the commit. A job that goes green while the CDN still serves yesterday’s file is the failure this step exists to catch.</li>
+    </ol>
+    <p>Here is that shape on GitLab CI. The <code>lint</code> job runs in the first stage, so the publish jobs in the next stage only start if it passes. Put the secrets in masked and protected CI/CD variables.</p>
+<pre><code>stages: [test, release]
+
+workflow:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
+lint:
+  stage: test
+  image: python:3.12
+  script:
+    - pip install pre-commit
+    - pre-commit run --all-files
+
+# Object storage behind a CDN. AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY and
+# AWS_DEFAULT_REGION are masked, protected CI/CD variables.
+publish_cdn:
+  stage: release
+  image: ubuntu:24.04
+  environment: production
+  before_script:
+    - apt-get update -qq &amp;&amp; apt-get install -y -qq curl unzip
+    - curl -fsSL https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip -o awscliv2.zip
+    - unzip -q awscliv2.zip &amp;&amp; ./aws/install
+  script:
+    - aws s3 sync site/ "s3://$BUCKET/provisioning/" --exclude '.*' --exclude 'README.md' --delete
+    - ID=$(aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths '/provisioning/*' --query Invalidation.Id --output text)
+    - aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUTION_ID" --id "$ID"
+    # Prove the CDN now serves this commit's file.
+    - curl -fsSL "https://provision.example.com/provisioning/auto/ubuntu" -o /tmp/served
+    - cmp site/auto/ubuntu /tmp/served
+
+# Alternative: an origin server (behind any CDN) that you reach over SSH.
+publish_origin:
+  stage: release
+  image: alpine:3.20
+  environment: production
+  before_script:
+    - apk add --no-cache openssh-client rsync
+    - install -d -m 700 ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' &gt; ~/.ssh/id_ed25519
+    - chmod 600 ~/.ssh/id_ed25519
+    - echo "$SSH_KNOWN_HOSTS" &gt; ~/.ssh/known_hosts
+  script:
+    - rsync -avz --exclude '.*' site/ "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_PATH/"</code></pre>
+    <p>The same on GitHub Actions. The <code>id-token: write</code> permission lets the job exchange its OIDC token for short-lived AWS credentials, so no long-lived keys sit in the repository settings. GitLab can do the same with its <a href="https://docs.gitlab.com/ci/secrets/id_token_authentication/">ID tokens</a>; I used plain variables above to keep the example short.</p>
+<pre><code>name: publish
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  id-token: write   # lets the job get short-lived AWS credentials, no stored keys
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pre-commit &amp;&amp; pre-commit run --all-files
+  publish:
+    needs: lint
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.DEPLOY_ROLE_ARN }}
+          aws-region: us-east-1
+      - name: Sync and invalidate
+        run: |
+          aws s3 sync site/ "s3://${{ vars.BUCKET }}/provisioning/" \
+            --exclude '.*' --exclude 'README.md' --delete
+          id=$(aws cloudfront create-invalidation \
+            --distribution-id "${{ vars.DISTRIBUTION_ID }}" \
+            --paths '/provisioning/*' --query Invalidation.Id --output text)
+          aws cloudfront wait invalidation-completed \
+            --distribution-id "${{ vars.DISTRIBUTION_ID }}" --id "$id"
+      - name: Verify the CDN serves this commit
+        run: |
+          curl -fsSL https://provision.example.com/provisioning/auto/ubuntu -o /tmp/served
+          cmp site/auto/ubuntu /tmp/served</code></pre>
+    <p>And the pre-commit config both of them call:</p>
+<pre><code>repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-yaml
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.10.0.1
+    hooks:
+      - id: shellcheck
+  - repo: local
+    hooks:
+      - id: autoinstall-schema
+        name: Autoinstall schema
+        entry: python .ci/validate_autoinstall.py
+        language: python
+        additional_dependencies: [pyyaml, jsonschema]
+        files: ^site/.*user-data$|^site/auto/</code></pre>
+    <p>A few notes on the examples:</p>
+    <ul>
+      <li>The <code>--delete</code> flag on <code>s3 sync</code> removes files from the bucket that are gone from the repository. That keeps the server honest, but it also means a mistaken deletion is live immediately. The <code>rsync</code> job has no <code>--delete</code> on purpose.</li>
+      <li>Pin the server’s SSH host key in a variable. Running <code>ssh-keyscan</code> inside the job trusts whatever answers on that run.</li>
+      <li>Publish only from the protected default branch. Require an approved merge or pull request and a tested change before merging, so the merge is the approval and the pipeline needs no manual step.</li>
+      <li>The verification compares one file. It is enough to show the CDN has caught up, and cheap to extend to the stub and the scripts.</li>
+      <li>Try these pipelines against a staging bucket before pointing them at production.</li>
+    </ul>
+    <p>With a LAN server, the publish step is <code>rsync</code> or a <code>git pull</code> on the server, and there is no cache to invalidate. Either way, rollback is the one you already have for code: revert the commit and redeploy.</p>
+
+    <h2>Try it</h2>
+    <ol>
+      <li>Serve a directory containing the stub above, edited and saved as <code>user-data</code>, using <code>python3 -m http.server</code>.</li>
+      <li>In a VM booted from the Ubuntu Desktop ISO, choose the automated installation option and paste <code>http://&lt;your-ip&gt;:8000/user-data</code>.</li>
+      <li>Change a line, reload, and install again. That loop is the whole benefit.</li>
+      <li>When it works, move the directory to object storage behind a CDN and change the host name in the stub.</li>
+    </ol>
+    <p>Check <code>/var/log/installer/autoinstall-user-data</code> and the installer logs if the installer ignores your file. Comments and corrections are welcome below.</p>
+      <section class="post-feedback" aria-labelledby="feedback-heading" data-post-feedback data-giscus="on">
+      <h2 id="feedback-heading">Comments and reactions</h2>
+      <p>Sign in with GitHub to comment or give this post a thumbs-up.
+        <a data-discussion-link href="https://github.com/bash-bandicoot/bash-bandicoot.github.io/discussions">Browse discussions on GitHub</a>
+        <span data-like-count role="status" hidden></span>
+      </p>
+      <div class="giscus"></div>
+    </section>
+  </article>
+</main>
+
+  </div>
+
+</body>
+
+</html>
+
