@@ -124,7 +124,7 @@
     <p>The stub is small on purpose. Its job is to download a script and run it. Because the scripts are fetched when the installer runs, a fix reaches the next install without touching the ISO or the stub.</p>
 
     <h2>The stub</h2>
-    <p>Here is a trimmed version. The host name and account are placeholders, and the password is the hash of a throwaway string, because the account is locked at the end of provisioning.</p>
+    <p>Here is a trimmed version. The host name and account are placeholders, and the password is the hash of a throwaway string.</p>
 <pre><code>#cloud-config
 autoinstall:
   version: 1
@@ -145,7 +145,6 @@ autoinstall:
   user-data:
     disable_root: false
     runcmd:
-      - [passwd, -l, imaging]
       - [/opt/provision/firstboot.sh]
   powerstate:
     delay: "+5"
